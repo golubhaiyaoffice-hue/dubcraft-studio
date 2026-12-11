@@ -1,0 +1,345 @@
+{
+  "/api/asr/engines": [
+    "GET"
+  ],
+  "/api/capabilities": [
+    "GET"
+  ],
+  "/api/health": [
+    "GET"
+  ],
+  "/api/jobs": [
+    "GET"
+  ],
+  "/api/jobs/history": [
+    "GET"
+  ],
+  "/api/models": [
+    "GET"
+  ],
+  "/api/models/recommend": [
+    "POST"
+  ],
+  "/api/models/runtime": [
+    "GET"
+  ],
+  "/api/models/runtime/retention": [
+    "PUT"
+  ],
+  "/api/models/runtime/{engine}/{action}": [
+    "POST"
+  ],
+  "/api/models/validate": [
+    "POST"
+  ],
+  "/api/models/{model_id}": [
+    "GET"
+  ],
+  "/api/projects": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/analysis/blocks/{block_id}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/analysis/blocks/{block_id}/review": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/cancel": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/explain": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/explain/blocks/{block_id}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/analysis/explain/blocks/{block_id}/range": [
+    "PUT"
+  ],
+  "/api/projects/{slug}/analysis/explain/blocks/{block_id}/review": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/explain/cancel": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/explain/export": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/narration": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/runtime": [
+    "GET"
+  ],
+  "/api/projects/{slug}/analysis/visual": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/visual/mode": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/visual/{block_id}/range": [
+    "PUT"
+  ],
+  "/api/projects/{slug}/analysis/{mode}/blocks/{block_id}/reset": [
+    "POST"
+  ],
+  "/api/projects/{slug}/analysis/{mode}/reset": [
+    "POST"
+  ],
+  "/api/projects/{slug}/audio/{name}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/editor": [
+    "GET"
+  ],
+  "/api/projects/{slug}/events": [
+    "GET"
+  ],
+  "/api/projects/{slug}/export/settings": [
+    "GET"
+  ],
+  "/api/projects/{slug}/integrity": [
+    "GET"
+  ],
+  "/api/projects/{slug}/jobs": [
+    "GET"
+  ],
+  "/api/projects/{slug}/jobs/control": [
+    "POST"
+  ],
+  "/api/projects/{slug}/media": [
+    "GET"
+  ],
+  "/api/projects/{slug}/prepare/history/checkout": [
+    "POST"
+  ],
+  "/api/projects/{slug}/prepare/remove-stem/{role}": [
+    "POST"
+  ],
+  "/api/projects/{slug}/prepare/remove-transcript": [
+    "POST"
+  ],
+  "/api/projects/{slug}/prepare/retranscribe": [
+    "POST"
+  ],
+  "/api/projects/{slug}/prepare/settings": [
+    "POST"
+  ],
+  "/api/projects/{slug}/prepare/transcript/{line_id}": [
+    "PUT"
+  ],
+  "/api/projects/{slug}/qc": [
+    "GET"
+  ],
+  "/api/projects/{slug}/qc/verify": [
+    "POST"
+  ],
+  "/api/projects/{slug}/render/settings": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/script": [
+    "GET"
+  ],
+  "/api/projects/{slug}/script/evidence/{mode}": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/script/exchange/export": [
+    "POST"
+  ],
+  "/api/projects/{slug}/script/exchange/save": [
+    "POST"
+  ],
+  "/api/projects/{slug}/script/exchange/validate": [
+    "POST"
+  ],
+  "/api/projects/{slug}/script/export": [
+    "GET"
+  ],
+  "/api/projects/{slug}/script/line/{line_id}": [
+    "PUT"
+  ],
+  "/api/projects/{slug}/script/remove": [
+    "POST"
+  ],
+  "/api/projects/{slug}/script/revisions": [
+    "GET"
+  ],
+  "/api/projects/{slug}/script/revisions/{revision}/restore": [
+    "POST"
+  ],
+  "/api/projects/{slug}/segments": [
+    "GET"
+  ],
+  "/api/projects/{slug}/settings": [
+    "POST"
+  ],
+  "/api/projects/{slug}/speakers": [
+    "GET"
+  ],
+  "/api/projects/{slug}/speakers/{action}": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/final_segments/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/prepare_input/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/separation/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/timing_apply/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/timing_validate/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/stages/transcribe_review/run": [
+    "POST"
+  ],
+  "/api/projects/{slug}/state": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes/remove": [
+    "POST"
+  ],
+  "/api/projects/{slug}/takes/{lid}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes/{lid}/approve": [
+    "POST"
+  ],
+  "/api/projects/{slug}/takes/{lid}/audio": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes/{lid}/history": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes/{lid}/history/{take_id}": [
+    "GET"
+  ],
+  "/api/projects/{slug}/takes/{lid}/history/{take_id}/restore": [
+    "POST"
+  ],
+  "/api/projects/{slug}/takes/{lid}/metadata": [
+    "PUT"
+  ],
+  "/api/projects/{slug}/takes/{lid}/remove": [
+    "POST"
+  ],
+  "/api/projects/{slug}/tts/cloud-preview": [
+    "POST"
+  ],
+  "/api/projects/{slug}/tts/config": [
+    "GET"
+  ],
+  "/api/projects/{slug}/tts/control": [
+    "POST"
+  ],
+  "/api/projects/{slug}/tts/generate": [
+    "POST"
+  ],
+  "/api/projects/{slug}/tts/regenerate": [
+    "POST"
+  ],
+  "/api/projects/{slug}/voice-assignments": [
+    "GET",
+    "POST"
+  ],
+  "/api/projects/{slug}/workflow/impact": [
+    "GET"
+  ],
+  "/api/separation/models": [
+    "GET"
+  ],
+  "/api/system/hardware": [
+    "GET"
+  ],
+  "/api/system/model-storage": [
+    "PUT"
+  ],
+  "/api/system/profiles": [
+    "GET"
+  ],
+  "/api/system/resources": [
+    "GET"
+  ],
+  "/api/system/resources/cleanup": [
+    "POST"
+  ],
+  "/api/system/setup": [
+    "GET"
+  ],
+  "/api/system/setup/preview": [
+    "POST"
+  ],
+  "/api/transcription-studio/cancel": [
+    "POST"
+  ],
+  "/api/transcription-studio/engines": [
+    "GET"
+  ],
+  "/api/transcription-studio/start": [
+    "POST"
+  ],
+  "/api/transcription-studio/{session_id}/{attempt}": [
+    "GET"
+  ],
+  "/api/tts/cloud": [
+    "GET",
+    "POST"
+  ],
+  "/api/tts/cloud/test-voice": [
+    "POST"
+  ],
+  "/api/tts/cloud/{provider_id}": [
+    "DELETE"
+  ],
+  "/api/tts/cloud/{provider_id}/connection": [
+    "POST"
+  ],
+  "/api/tts/cloud/{provider_id}/manual": [
+    "POST"
+  ],
+  "/api/tts/cloud/{provider_id}/refresh": [
+    "POST"
+  ],
+  "/api/tts/engines": [
+    "GET"
+  ],
+  "/api/voice-library": [
+    "GET"
+  ],
+  "/api/voice-library/reference": [
+    "POST"
+  ],
+  "/api/voice-library/{profile_id}": [
+    "DELETE",
+    "GET"
+  ],
+  "/api/voice-library/{profile_id}/audio": [
+    "GET"
+  ],
+  "/api/voice-library/{profile_id}/favorite": [
+    "POST"
+  ],
+  "/api/voice-library/{profile_id}/reference": [
+    "PUT"
+  ],
+  "/api/voice-library/{profile_id}/usage": [
+    "GET"
+  ]
+}

@@ -1,0 +1,5 @@
+fastapi>=0.110
+pydantic>=2,<3
+uvicorn>=0.29
+numpy>=1.26
+soundfile>=0.12

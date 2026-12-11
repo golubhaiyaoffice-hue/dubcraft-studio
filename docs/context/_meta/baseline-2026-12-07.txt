@@ -1,0 +1,194 @@
+# ICM audit baseline — captured 2026-12-07 (task start)
+# branch: studio
+# HEAD: 9f3094eb03ad3ea508ec76720896f1663d892178
+# purpose: prove no production source changed during the documentation audit
+
+## git status --porcelain (full)
+ M AGENTS.md
+ M apps/filmcraft/build.rs
+ M apps/filmcraft/src/main.rs
+ M backend/forge/hardware.py
+ M backend/forge/model_registry.py
+ M backend/forge/model_runtime.py
+ M backend/forge/prepare_api.py
+ M backend/forge/prepare_history.py
+ M backend/forge/production_api.py
+ M backend/forge/system_api.py
+ M backend/forge/tools/ai_explain.py
+ M backend/forge/tools/ai_visual.py
+ M backend/forge/tools/tts.py
+ M backend/forge/tools/tts_config.py
+ M backend/forge/tools/tts_engines.py
+ M backend/forge/tools/voice_assignments.py
+ M backend/forge/tools/voice_library.py
+ M backend/tests/openapi_snapshot.json
+ M crates/edit/src/lib.rs
+ M crates/engine/src/commands.rs
+ M crates/engine/src/lib.rs
+ M crates/engine/src/presets.rs
+ M crates/engine/src/settings/prefs.rs
+ M crates/interchange/src/common.rs
+ M crates/project/src/effect.rs
+ M crates/project/src/graphic.rs
+ M crates/project/src/lib.rs
+ M crates/render/src/lumetri_presets.rs
+ M crates/render/src/remix.rs
+ M crates/ui-egui/src/app/frame.rs
+ M crates/ui-egui/src/app/keys.rs
+ M crates/ui-egui/src/app/playback.rs
+ M crates/ui-egui/src/audio.rs
+ M crates/ui-egui/src/dock.rs
+ M crates/ui-egui/src/dock_ui.rs
+ M crates/ui-egui/src/dubforge.rs
+ M crates/ui-egui/src/dubforge/casting/canvas.rs
+ M crates/ui-egui/src/dubforge/prepare_history.rs
+ M crates/ui-egui/src/dubforge/production.rs
+ M crates/ui-egui/src/dubforge/project_events.rs
+ M crates/ui-egui/src/dubforge/sequence.rs
+ M crates/ui-egui/src/dubforge/visual_ui.rs
+ M crates/ui-egui/src/dubforge/voices.rs
+ M crates/ui-egui/src/dubforge/workflow_ui.rs
+ M crates/ui-egui/src/header.rs
+ M crates/ui-egui/src/icons.rs
+ M crates/ui-egui/src/menus.rs
+ M crates/ui-egui/src/panels/effects.rs
+ M crates/ui-egui/src/panels/timeline/clips.rs
+ M crates/ui-egui/src/panels/timeline/headers.rs
+ M crates/ui-egui/src/panels/timeline/ruler.rs
+ M crates/ui-egui/src/panels/tools.rs
+ M crates/ui-egui/src/panels/voiceover.rs
+ M crates/ui-egui/src/product.rs
+ M crates/ui-egui/src/scrub.rs
+ M crates/ui-egui/src/shuttle.rs
+ M crates/ui-egui/src/source_playback.rs
+ M crates/ui-egui/src/state.rs
+ M scripts/package-dubforge-alpha.ps1
+ M scripts/setup-dubforge-alpha.ps1
+ M scripts/smoke-native.py
+?? .agents/
+?? FILMCRAFT-RULES.md
+?? backend/forge/tools/cloud_tts.py
+?? backend/forge/tools/vision_models.py
+?? backend/forge/tools/visual_evidence.py
+?? backend/tests/test_cloud_tts.py
+?? backend/tests/test_resource_take_controls.py
+?? backend/tests/test_visual_evidence.py
+?? crates/project/src/dubbed_edit.rs
+?? crates/ui-egui/src/dubforge/cloud_ui.rs
+?? crates/ui-egui/src/dubforge/edit_foundation.rs
+?? crates/ui-egui/src/dubforge/evidence_ui.rs
+?? crates/ui-egui/src/dubforge/mixing_plan.rs
+?? crates/ui-egui/src/dubforge/resources.rs
+?? crates/ui-egui/src/dubforge/smart_fit.rs
+?? docs/context/
+?? docs/dubforge/DUBFORGE-MASTER-GOAL.md
+?? docs/dubforge/audit/07-BACKEND-SEGMENTATION-PARITY-AUDIT.md
+?? docs/dubforge/audit/08-AI-VISUAL-WORKFLOW-AUDIT.md
+?? docs/dubforge/audit/10-EDIT-WORKSPACE-COMPATIBILITY-AUDIT.md
+?? docs/dubforge/screenshots/task-010-2-native/
+?? docs/dubforge/screenshots/task-010-native/
+?? docs/dubforge/screenshots/task-011-2-native/
+?? docs/dubforge/screenshots/task-011-3-native/
+?? docs/dubforge/screenshots/task-011-native/
+?? docs/dubforge/screenshots/task-012-2-native/
+?? docs/dubforge/screenshots/task-012-3-native/
+?? docs/dubforge/screenshots/task-012-4-native/
+?? docs/dubforge/screenshots/task-013-1-native/
+?? docs/dubforge/screenshots/task-013-3-1-native/
+?? docs/dubforge/screenshots/task-013-3-native/
+?? docs/dubforge/screenshots/task-014-2-native/
+?? docs/dubforge/screenshots/task-015-1-native/
+?? docs/dubforge/screenshots/task-0160-native/
+?? docs/dubforge/screenshots/task-0161-native/
+?? docs/dubforge/task-013-3-smart-fit-report.md
+?? docs/dubforge/task-014-2-resource-monitor-and-takes.md
+?? docs/dubforge/task-015-1-native-sequence-lifecycle.md
+?? docs/dubforge/task-0160-cloud-tts-report.md
+?? docs/dubforge/task-0161-launch-fixes.md
+?? map/
+
+## sha256 of every pre-existing modified/untracked SOURCE file
+1695287b3a01b967742d97a07e6acfeee2674f11c5d646e42f12c8c1835b6957  AGENTS.md
+41041fcaee4ad96ec548e59c1f5a12ba699666c447914407f37fd92f48bfabcb  FILMCRAFT-RULES.md
+02e227ade1247e527c68aeac5f1b86ef7648d136d152947ea54381ecf2cafeec  apps/filmcraft/build.rs
+0a9fddbb252012c8ccc35e828135cf42bc30f681f7dc1186570b257b388a8323  apps/filmcraft/src/main.rs
+d6de4ede2ba5e185234315ea0e5f4984ba8dedc697167aac8a90ca0730e68bdf  backend/forge/hardware.py
+c55982a62f9eb6b40300dd16c86a05864b3e5858e23263b24d47eb694a6499cc  backend/forge/model_registry.py
+34137456cd70cdb03b0833dbe936921a1edcd14e0dc5e3e21aa299563cbd97fc  backend/forge/model_runtime.py
+1c6f8a8c0ff28de0ed8d36a37da8e28373eb18a4dde35d2fe39dacf63b91d9cb  backend/forge/prepare_api.py
+c13cc21db5192c5cf47e5b9c55cc50875364e50bed86406006aae160ddda428d  backend/forge/prepare_history.py
+3dc78cacf16343fb5bb9b017166f9cb2488b1e9512b3952799b14f4060dc91cc  backend/forge/production_api.py
+2094318679850c7d41d4237d31cf83c9fadd600d3b9c9ec11e405c515230296b  backend/forge/system_api.py
+93814a9a757aaa81dc8b953201957c72ab78a9065eed3331823590e3c2b70f72  backend/forge/tools/ai_explain.py
+f81298172bce5b43460564efdadd1d7b6c0990d97a05d34505eb42548d05566a  backend/forge/tools/ai_visual.py
+52170e60ec78a15b72744e2554af2ed89fc657aeeaa4663aec0537688b8ebaee  backend/forge/tools/cloud_tts.py
+c5aaa9e74beb02c3442e5d53e16cc57c30ad3124ffbf38a48f1abffa38aee83b  backend/forge/tools/tts.py
+8f82b41e6c8ffd66e7f1bb69f860111fdd0a002cf3d4785ecf73b3c5b2d639fa  backend/forge/tools/tts_config.py
+e6a08c3a21746808f26a03594d8f929bcb60195e32ef79f05ea4726032232311  backend/forge/tools/tts_engines.py
+4a634164b78db0c0dbd7eac394249569d1b9d1d08963967e7644d74c5ece07c6  backend/forge/tools/vision_models.py
+3869a77a3e1b0a2eb87f7729942a800ee96d9e9093b6bd720a632cdd89d22a70  backend/forge/tools/visual_evidence.py
+329b4724e84111f6282abf22b8407cd8b5495f5d413488057988ab300bec10b8  backend/forge/tools/voice_assignments.py
+d3615712cf64e32fbf49371ab479a7df364cf8d5d73b61125f1a19e5363d46f2  backend/forge/tools/voice_library.py
+7e1f85b30a4111de4acadbf566e861ba8617c99f126267f74c51ff680df89979  backend/tests/openapi_snapshot.json
+bab0d583e36103756576289d5c02e750f63a5ab126921051b0263a6d4c396d84  backend/tests/test_cloud_tts.py
+c49abf2395112e4ed0b3792842279e0974e3615ce517ad66aad5ce2ebb680866  backend/tests/test_resource_take_controls.py
+a7f039cdd0fcd1a72f5d2e0363ce6a896f543c67c5a7c8c351c1d79ff6724f07  backend/tests/test_visual_evidence.py
+772d2f6ee593208cb72656d33b69a6dc5a3ccb9307ce6b9d828fa3e7785d10df  crates/edit/src/lib.rs
+8a82708df8c87df6d3989a0f6b478baf548c824fb9b7c54725379c7955aac6b4  crates/engine/src/commands.rs
+3c9cc1b09acabf3d48d8de24f8595d272d7dd0cdd0538b11eaf81bc713d87f05  crates/engine/src/lib.rs
+2c704447d19a80d583581cdf8d84ef95b7186ac3234a0a7e61036a9212f932b9  crates/engine/src/presets.rs
+8605bbb4b13708487df35fbe61615dbad642df66db7bafb9f0fbb2d49cbddf75  crates/engine/src/settings/prefs.rs
+80b3b3b5f3885529435266de66d269bf25780370a48b3b6dd231baf816d0767e  crates/interchange/src/common.rs
+e2e147b874cdf43b52973c8e932d6d9b5cfd6d2fd9252b82d387cf09be45f3b8  crates/project/src/dubbed_edit.rs
+f30a12deb0596d9513c1e2b618823cf63f3a95bd6d8cc7c16fabd915b315fd63  crates/project/src/effect.rs
+0592961d8bf92210427f86d45437215886148b5fe8c50939188fb40fa6f62910  crates/project/src/graphic.rs
+0db3ce1096f208efa7cc18c8183fccb77607d4ed667c8eaea6e375d84e266a4e  crates/project/src/lib.rs
+6b1b5c86e6bc40e0c8384ef5831819594a0db7dbd4dca346f535ff13b7f8ebf0  crates/render/src/lumetri_presets.rs
+b18796e0a76e7fce76b49aec8a3699fd3326a0b3cee5f528f00fe32e58280d14  crates/render/src/remix.rs
+6d9980696eb9dd5ca93de9161749ed5387028eb01ee73fc1b7528ad2565b595e  crates/ui-egui/src/app/frame.rs
+328b0144ab072e50c9aef167890102ad4cb297cfd46d10c76cb3c6d66ec023a3  crates/ui-egui/src/app/keys.rs
+65996e5b3f89d3c58c9357fbfd90e850bff5938bd54e5c04d365678128e5201e  crates/ui-egui/src/app/playback.rs
+55c8a8831d5c8e7808027dc86c9bd1fe0c1361bcf971c36da8ea00fc9c3761f1  crates/ui-egui/src/audio.rs
+d581a844ae2a5a6b01a49221e9651beabec5f66cc1f36c0ed95dacfddb6b7ab8  crates/ui-egui/src/dock.rs
+9540837b14b3364bb2343657ab3d64be9cebc2136028976d1a8d110c8382aaa2  crates/ui-egui/src/dock_ui.rs
+4cf035d77dc3c2518877befe8d13ad8234282f7d3c808cd5cffbf956bbebdfa4  crates/ui-egui/src/dubforge.rs
+210809418fece32ca94a030ccb224c55c7836f9497cd0d6fcbf9e7e958c4d5b2  crates/ui-egui/src/dubforge/casting/canvas.rs
+64b10833057e8c7eb24779e8e9be1b1b4f525898b5015b57112a05a6a71e46eb  crates/ui-egui/src/dubforge/cloud_ui.rs
+32cbd0938437ba4090952304550c9383643c310389033cef45b04baf7153b1ce  crates/ui-egui/src/dubforge/edit_foundation.rs
+24126a4463b64777239ea3b41873c8c3d3e711ffaa550cf45c43f56390ba52bf  crates/ui-egui/src/dubforge/evidence_ui.rs
+75bbbe58170185344f9fde200c75686ae97ff392b0e1e5e4ebc26ca9180280e0  crates/ui-egui/src/dubforge/mixing_plan.rs
+c027512e5f3432d77c7f2b4c511ec79d55d901277d42fb8eebe40473e7c22b2e  crates/ui-egui/src/dubforge/prepare_history.rs
+bcca5f197fc7f9303bf893c3f5a06c894501dbe39e84b4be87d2f53c0707deec  crates/ui-egui/src/dubforge/production.rs
+3f29882434eb4410600aa8469641f77f2136e715a0cdd466b73e3b4986ed6ee6  crates/ui-egui/src/dubforge/project_events.rs
+0796d4fb02d06c71ff298649f53c49354df811dec3c42a2296c750727a1eafa1  crates/ui-egui/src/dubforge/resources.rs
+99949e08586a1cd0f07b1e019fb50d8213794e77ee51ff0c23a6f85cdcbc7912  crates/ui-egui/src/dubforge/sequence.rs
+af2943cc638848f8c2c0baaf859f53544ffb7fba00f75e0a5f196b1ee65ab6ac  crates/ui-egui/src/dubforge/smart_fit.rs
+473beff5332cf8cf816201ac50def7f599724a4f6612454c3a9fbef31814587e  crates/ui-egui/src/dubforge/visual_ui.rs
+22a453c5edf9ac402a1535d3bd1d8d2b9d5e67318149c88b67307eb21d6f52f0  crates/ui-egui/src/dubforge/voices.rs
+399d4db55c5cb4a64aa884596d433e894c0f95e93f88d8c2ffa97527a47eb60f  crates/ui-egui/src/dubforge/workflow_ui.rs
+6b34788a5ea010f8564aa85d152a4c6296546dc6f502c8965c4a43055284e5d4  crates/ui-egui/src/header.rs
+ec4c609a349c1cb39f7373d89410fe9df7c59578320c30d5b4b2cff5b40e23c1  crates/ui-egui/src/icons.rs
+a51aeafb974c96dabd82cdef097dc400242c09dd8ea4e5453680f70bdcd94dff  crates/ui-egui/src/menus.rs
+c2e41b10da18e92ee193882fd803cb0ee055d3602b9a0fa65a5794c40a1ef7d3  crates/ui-egui/src/panels/effects.rs
+1158db89fbbb19e79677ac7659bd9a13c376b93ac3d575e914c6d5821423fab9  crates/ui-egui/src/panels/timeline/clips.rs
+53ad30b1365af2d846191d4395e16a09570efb9c4f4392a6f88b33969b636c90  crates/ui-egui/src/panels/timeline/headers.rs
+f0155b579950cb607b50057d4c47bda7663e4c15114cebaa72087d8f5ae6f3ff  crates/ui-egui/src/panels/timeline/ruler.rs
+da8c4069a6706ebf2c6c854991937c052f09c5e25c3daa9513d805ee16e4b1bb  crates/ui-egui/src/panels/tools.rs
+2a7ee4f62d0e820556ebd135bfb42367d30cf2d30ad9ed487220504c30a280a8  crates/ui-egui/src/panels/voiceover.rs
+2163d35444e63a182ebd7b98cf43b08d00ce211d27bfbc795a8851fa6f0cde1f  crates/ui-egui/src/product.rs
+5cf1856f1fb5368bdc6ba11f74a70ea0d61388cda1857615756d7eadac85a445  crates/ui-egui/src/scrub.rs
+dcf8b7b0ab78723d716f7e7930f38a92446df07b15d7e6b99a7b2a542759d75d  crates/ui-egui/src/shuttle.rs
+a3e02ddee3f466cc0262c088a84e4f08acc4fad66bfd027ba6c5898784d4f820  crates/ui-egui/src/source_playback.rs
+96e9780e900aa11870bf6d4c457e0ccedbc8be90924eac2ccb522e3c656eea92  crates/ui-egui/src/state.rs
+00885644e40e5d31c077b3893ca6081c09a7d866fbaffefe3153764c19189d62  docs/dubforge/DUBFORGE-MASTER-GOAL.md
+6623082bdff6cc3d9c9ce0fbd3a8fe7a8b5d881daee0fd75cb5181bf4c3545a9  docs/dubforge/audit/07-BACKEND-SEGMENTATION-PARITY-AUDIT.md
+31c5931852da879abf370df8fb3803256ae583ecb9e9d182343fd901e8636234  docs/dubforge/audit/08-AI-VISUAL-WORKFLOW-AUDIT.md
+2b840842926e2178a953d409bc4341d94632e686e70f804ebd1fd3befb7220b3  docs/dubforge/audit/10-EDIT-WORKSPACE-COMPATIBILITY-AUDIT.md
+1a199a5e72b65e1b89a86ad4992b1e826044a61b97e90f8dd10ca4a5567874f4  docs/dubforge/task-013-3-smart-fit-report.md
+6dc3fcf60de43c7a39ddcc7a9e130734ad0f23d2e5535fae2bdd2233c7e46dce  docs/dubforge/task-014-2-resource-monitor-and-takes.md
+731a383b0d2db0ddd5925076425624bedd14b95e4b0b548d5baa704a0dfc93f5  docs/dubforge/task-015-1-native-sequence-lifecycle.md
+79dadbdd2a6563511ee76b77ffe5de087d9bc0f6dd1e463c2d9781758084a2d9  docs/dubforge/task-0160-cloud-tts-report.md
+75a0f86c7aadb89b5f7824c56894411a43b3332cf8797857122b8381f5e135cb  docs/dubforge/task-0161-launch-fixes.md
+9589701b02b6c30ac4463d7b3edde78d0f065f59ec115ce5cdfdac81d42bab87  scripts/package-dubforge-alpha.ps1
+1bbe2c31ac6c64437aa6e4feb544db8e215407dd4689fe8a3788efdedf6a8717  scripts/setup-dubforge-alpha.ps1
+e53e8aad4f940a222e263c6f409daffe4dfba49c09e0c9c51a923e68794cdd45  scripts/smoke-native.py

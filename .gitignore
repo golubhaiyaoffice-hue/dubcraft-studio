@@ -1,0 +1,44 @@
+*~
+plan/
+/target
+/crates/*/target/
+/dist
+/log
+.DS_Store
+.claude/worktrees/
+__pycache__/
+*.pyc
+.venv/
+
+# Local credentials and private overrides. Keep configuration templates shareable.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.key
+*.p12
+*.pfx
+*.local.toml
+/bin/
+/models/
+/runtimes/
+/cache/
+*.log
+.pytest_cache/
+.mypy_cache/
+
+/data/
+/qa/
+/baseline-build.log
+
+# Per-task native capture folders under docs/dubforge/screenshots/task-*/ are local QA evidence:
+# bulk (100+ MB) and they frame source footage of unverified licence, which FILMCRAFT-RULES.md
+# forbids publishing. The curated PNGs directly in that folder stay tracked and referenced.
+/docs/dubforge/screenshots/task-*/
+
+# Historical screenshots are outside this source-only checkpoint.
+/docs/dubforge/screenshots/*
+!/docs/dubforge/screenshots/README.md
+/docs/images/*
+*.pem

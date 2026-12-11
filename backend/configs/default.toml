@@ -1,0 +1,107 @@
+[paths]
+uvr_runner = "backend/forge/worker/separation_runner.py"
+# Point these at installed model/runtime files in data/prepare.toml.
+# voxcpm_model = "models/VoxCPM2"
+# voxcpm_python = "runtimes/voxcpm/Scripts/python.exe"
+libra_python = "runtimes/libra/Scripts/python.exe"
+libra_model = "models/Libra-TTS"
+# kitten_tts2_root = "models/KittenTTS2"
+# fish_drama3_root = "models/Fish-Drama3"
+# maya2_root = "models/Maya2Native"
+
+[vision]
+server = "http://127.0.0.1:9937"
+
+[defaults]
+source_lang = "zh"
+target_lang = "hi"
+speaker_mode = "single"
+content_profile = "movie_recap"
+sync_mode = "smart_hybrid"
+port = 7873
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+
+[timing.audio_fit]
+accept_ratio = 1.02
+stretch_warn_ratio = 1.12
+stretch_max_ratio = 1.30      # normal upper tolerance
+stretch_hard_ratio = 1.40     # only if project opts in (per-job flag)
+underrun_fill = true
+underrun_floor = 0.85
+gap_borrow_s = 0.25
+gap_guard_s = 0.05
+rubberband = true             # fallback to atempo chain if filter missing
+
+[timing.video_stretch]
+still_image_unlimited = true  # stills may hold indefinitely
+min_video_speed_moving = 0.70
+warn_video_speed_moving = 0.80
+max_video_speed = 1.30          # video acceleration cap
+freeze_tail = true
+
+[timing.smart_hybrid]
+prefer_video_first = true
+video_preferred_floor = 0.80
+video_permit_floor = 0.70       # exceptional, configurable
+video_exceptional_floor = 0.65  # absolute floor, only with explicit opt-in
+video_max_accel = 1.30
+audio_accel_preferred_max = 1.12
+audio_accel_max = 1.30
+narrator_slowdown = false       # never slow the narrator's voice by default
+per_scene_video_cap = 1.35
+
+[timing.movie_recap]
+base = "smart_hybrid"
+notes = "Recap narration: moderate video slowdown permitted; dialogue chunks only; scene boundaries respected."
+
+[background]
+default = "keep"                 # keep | mute | voice_only
+bed_gain = 0.9
+voice_gain = 1.1
+limiter = 0.98
+
+[render]
+video_codec = "libx264"
+crf = 18
+preset = "medium"
+audio_codec = "aac"
+audio_bitrate = "192k"
+audio_rate = 48000
+keep_source_fps = true
+keep_source_resolution = true
+
+[chunking]
+# Default (used everywhere); profiles override individual keys via env or per-project
+default = { profile = "single_narrator", preferred_min_s = 6.0, preferred_max_s = 10.0, soft_max_s = 10.0, hard_max_s = 12.0, long_pause_s = 2.0, merge_gap_s = 1.5, min_line_s = 1.0, punctuation_preference = true, require_same_speaker = true }
+single_narrator = { profile = "single_narrator", long_pause_s = 2.0, hard_max_s = 12.0 }
+multi_speaker = { profile = "multi_speaker", long_pause_s = 1.5, hard_max_s = 12.0, require_same_speaker = true }
+
+[asr.sensevoice]
+engine = "sensevoice"
+language = "auto"
+use_itn = true
+device = "cuda"
+
+[asr.moss]
+engine = "moss"
+language = "zh"
+chunk_target_s = 300
+chunk_min_s = 420
+chunk_max_s = 600
+chunk_overlap_s = 8
+
+runner = "backend/forge/worker/moss_runner.py"
+
+[[models]]
+id = "sensevoice"
+display = "SenseVoiceSmall (ASR)"
+engine = "asr"
+device = "cuda"
+
+[[models]]
+id = "moss_transcribe_diarize"
+display = "MOSS-Transcribe-Diarize (ASR + diarization, zh)"
+engine = "asr"
+device = "cuda"
+languages = ["zh"]
