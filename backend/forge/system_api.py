@@ -22,8 +22,8 @@ from fastapi import Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from . import (capabilities, events, hardware, job_history,
-               model_registry, prepare_history)
+from . import (bootstrap, capabilities, events, hardware, install_jobs, install_state,
+               installer, job_history, model_registry, prepare_history)
 from .atomicio import atomic_write_json, read_json
 from .hashing import sha256_file
 from .manifest import iso_now, verify as verify_manifest
@@ -44,6 +44,20 @@ class RecommendBody(BaseModel):
 class ValidateBody(BaseModel):
     model_id: str
     values: dict = Field(default_factory=dict)
+
+
+class ModelInstallBody(BaseModel):
+    license_accepted: bool = False
+    force: bool = False
+
+
+class ModelImportBody(BaseModel):
+    path: str = Field(min_length=1, max_length=1024)
+    license_accepted: bool = False
+
+
+class SetupCompleteBody(BaseModel):
+    completed: bool = True
 
 
 class JobControlBody(BaseModel):
@@ -210,9 +224,19 @@ def _setup_report() -> dict:
     hw = hardware.scan(data_root)
     packages = hw.get("python_packages") or {}
     binaries = hw.get("binaries") or {}
+    core = bootstrap.status()
+    install_counts: dict[str, int] = {}
+    for entry in model_registry.manifest_models():
+        try:
+            status = str(install_state.state(entry).get("status") or "unknown")
+        except Exception:
+            status = "unknown"
+        install_counts[status] = install_counts.get(status, 0) + 1
     checks = {
-        "ffmpeg": bool((binaries.get("ffmpeg") or {}).get("found")),
-        "ffprobe": bool((binaries.get("ffprobe") or {}).get("found")),
+        "python": bool(core["python"].get("path")),
+        "ffmpeg": bool(core["ffmpeg"].get("path") or (binaries.get("ffmpeg") or {}).get("found")),
+        "ffprobe": bool(core["ffprobe"].get("path") or (binaries.get("ffprobe") or {}).get("found")),
+        "vcruntime": core["vcruntime"].get("present") is not False,
         "python_packages": all(packages.get(name) for name in
                                ("fastapi", "uvicorn", "numpy", "soundfile", "pydantic")),
         "data_root_writable": False,
@@ -225,10 +249,13 @@ def _setup_report() -> dict:
     except OSError:
         pass
     blocking = [name for name, ok in checks.items() if not ok]
+    first_run = not bool((read_json(data_root / "setup-state.json", default={}) or {}).get("completed"))
     return {
         "ready": not blocking,
         "blocking": blocking,
         "checks": checks,
+        "core": core,
+        "first_run": first_run,
         "hardware": hw,
         "profiles": hardware.profiles(),
         "data_root": str(data_root),
@@ -237,6 +264,9 @@ def _setup_report() -> dict:
         "recognized_models": model_registry.recognized_storage(),
         "models": {"count": len(model_registry.descriptors()),
                    "categories": model_registry.CATEGORIES},
+        "installed_models": {state: count for state, count in sorted(install_counts.items())},
+        "active_install": install_jobs.active(),
+        "steps": ["welcome", "system-check", "storage", "models", "install", "ready"],
     }
 
 
@@ -284,6 +314,12 @@ def register(app, *, idle, publish, control_job, save_model_storage):
     def api_setup_preview(body: SetupPreview):
         return _plan(body.profile, body.language)
 
+    @app.post("/api/system/setup/complete")
+    def api_setup_complete(body: SetupCompleteBody):
+        atomic_write_json(projects_root().parent / "setup-state.json",
+                          {"completed": bool(body.completed), "at": iso_now()})
+        return {"first_run": not body.completed, "setup": _setup_report()}
+
     @app.put("/api/system/model-storage")
     def api_model_storage(body: ModelStorage):
         selected = None
@@ -305,6 +341,111 @@ def register(app, *, idle, publish, control_job, save_model_storage):
         hw = hardware.scan(projects_root().parent)
         return {"models": [{**row, "evaluation": model_registry.evaluate(row, hw)} for row in rows],
                 "count": len(rows), "categories": model_registry.CATEGORIES}
+
+    @app.get("/api/models/install/status")
+    def api_model_install_status():
+        rows = []
+        counts: dict[str, int] = {}
+        for entry in model_registry.manifest_models():
+            state = install_state.state(entry)
+            status = str(state.get("status") or "unknown")
+            counts[status] = counts.get(status, 0) + 1
+            rows.append({"id": entry["id"], "display": entry.get("display") or entry["id"],
+                         "family": entry.get("family"), "status": entry.get("status"),
+                         "install_status": status, "owned": bool(state.get("owned")),
+                         "reason": state.get("reason"),
+                         "download_bytes": entry.get("download_bytes"),
+                         "installed_bytes": entry.get("installed_bytes"),
+                         "vram_mb": entry.get("vram_mb"),
+                         "license": entry.get("license"),
+                         "license_acceptance": bool(entry.get("license_acceptance")),
+                         "runtime": entry.get("runtime")})
+        return {"models": rows, "counts": counts, "active": install_jobs.active(),
+                "jobs": install_jobs.jobs()[:20], "storage": str(model_storage()),
+                "manifest": {"schema": model_registry.manifest_document().get("schema"),
+                             "count": len(model_registry.manifest_models()),
+                             "path": str(model_registry.MANIFEST_PATH),
+                             "error": model_registry.manifest_document().get("error")}}
+
+    @app.get("/api/models/install/jobs")
+    def api_model_install_jobs():
+        return {"jobs": install_jobs.jobs()}
+
+    @app.get("/api/models/install/jobs/{job_id}")
+    def api_model_install_job(job_id: str):
+        try:
+            return {"job": install_jobs.job(job_id)}
+        except install_jobs.JobError as exc:
+            raise ProjectError(exc.code, exc.reason, http_status=exc.http_status) from exc
+
+    def _job_action(job_id: str, action: str):
+        try:
+            return {"job": getattr(install_jobs, action)(job_id)}
+        except install_jobs.JobError as exc:
+            raise ProjectError(exc.code, exc.reason, http_status=exc.http_status) from exc
+
+    @app.post("/api/models/install/jobs/{job_id}/pause")
+    def api_model_install_pause(job_id: str):
+        return _job_action(job_id, "pause")
+
+    @app.post("/api/models/install/jobs/{job_id}/resume")
+    def api_model_install_resume(job_id: str):
+        return _job_action(job_id, "resume")
+
+    @app.post("/api/models/install/jobs/{job_id}/cancel")
+    def api_model_install_cancel(job_id: str):
+        return _job_action(job_id, "cancel")
+
+    @app.post("/api/models/install/jobs/{job_id}/retry")
+    def api_model_install_retry(job_id: str):
+        return _job_action(job_id, "retry")
+
+    @app.post("/api/models/{model_id}/install")
+    def api_model_install(model_id: str, body: ModelInstallBody):
+        try:
+            return {"job": install_jobs.start(model_id, license_accepted=body.license_accepted,
+                                              force=body.force)}
+        except install_jobs.JobError as exc:
+            raise ProjectError(exc.code, exc.reason, http_status=exc.http_status) from exc
+
+    @app.post("/api/models/{model_id}/import")
+    def api_model_import(model_id: str, body: ModelImportBody):
+        try:
+            return {"job": install_jobs.import_folder(model_id, body.path,
+                                                      license_accepted=body.license_accepted)}
+        except install_jobs.JobError as exc:
+            raise ProjectError(exc.code, exc.reason, http_status=exc.http_status) from exc
+
+    @app.post("/api/models/{model_id}/verify")
+    def api_model_verify(model_id: str):
+        entry = model_registry.manifest_entry(model_id)
+        if not entry:
+            raise ProjectError("MODEL_UNKNOWN", f"Unknown model {model_id!r}.", http_status=404)
+        if entry.get("status") == "catalog-only":
+            raise ProjectError("MODEL_NOT_INTEGRATED", "This model has no adapter in this build.",
+                               http_status=409)
+        return {"verification": installer.verify(entry, deep=True)}
+
+    @app.post("/api/models/{model_id}/test")
+    def api_model_test(model_id: str):
+        entry = model_registry.manifest_entry(model_id)
+        if not entry:
+            raise ProjectError("MODEL_UNKNOWN", f"Unknown model {model_id!r}.", http_status=404)
+        from . import model_health
+        result = model_health.check(entry, deep=True)
+        if install_state.row(model_id):
+            model_health.record(entry, result)
+        return {"health": result}
+
+    @app.delete("/api/models/{model_id}/install")
+    def api_model_uninstall(model_id: str):
+        entry = model_registry.manifest_entry(model_id)
+        if not entry:
+            raise ProjectError("MODEL_UNKNOWN", f"Unknown model {model_id!r}.", http_status=404)
+        try:
+            return {"result": installer.uninstall(entry)}
+        except install_state.InstallStateError as exc:
+            raise ProjectError(exc.code, exc.reason, exc.next_action, http_status=409) from exc
 
     @app.get("/api/models/{model_id}")
     def api_model(model_id: str):

@@ -342,11 +342,15 @@ def _json_request(path, payload=None, timeout=3):
 
 
 def installed_vision():
-    hub = Path(os.environ.get("HF_HUB_CACHE") or
-               (Path(os.environ.get("HF_HOME") or Path.home() / ".cache/huggingface") / "hub"))
-    cache = hub / "models--LiquidAI--LFM3-Omni-2B-GGUF"
-    ref = cache / "refs/main"
-    snapshot = cache / "snapshots" / ref.read_text().strip() if ref.is_file() else cache
+    configured = (load_config().get("vision") or {}).get("lfm3_models")
+    if configured and Path(configured).is_dir():
+        snapshot = Path(configured)
+    else:
+        hub = Path(os.environ.get("HF_HUB_CACHE") or
+                   (Path(os.environ.get("HF_HOME") or Path.home() / ".cache/huggingface") / "hub"))
+        cache = hub / "models--LiquidAI--LFM3-Omni-2B-GGUF"
+        ref = cache / "refs/main"
+        snapshot = cache / "snapshots" / ref.read_text().strip() if ref.is_file() else cache
     model, projector = snapshot / f"{MODEL}.gguf", snapshot / f"mmproj-{MODEL}.gguf"
     return model, projector, shutil.which("llama-server")
 

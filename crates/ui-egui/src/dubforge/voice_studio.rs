@@ -202,7 +202,7 @@ pub(super) fn poll(app: &mut FilmcraftApp, ctx: &egui::Context) {
         app.studio.voice.query = Some(Pending::spawn(ctx, move || {
             Ok(Snapshot {
                 state: api.get("/api/voice-studio/state")?,
-                jobs: api.get("/api/voice-studio/jobs?limit=30")?,
+                jobs: api.get("/api/voice-studio/jobs")?,
                 voices: api.get("/api/voice-library")?,
             })
         }));

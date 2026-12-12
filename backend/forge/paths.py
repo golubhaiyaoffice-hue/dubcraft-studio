@@ -57,6 +57,7 @@ _PATH_KEYS = (
     "modelscope_cache", "whisperx_python", "kitten_tts2_root", "kitten_tts2_python",
     "kitten_tts2_model", "kitten_tts2_hf_home", "fish_drama3_root", "fish_drama3_exe",
     "fish_drama3_model", "maya2_root", "maya2_python", "maya2_hf_home",
+    "whisperx_model_dir",
     "libra_python", "libra_model",
 )
 
@@ -89,7 +90,7 @@ def _normalise_paths(cfg: dict) -> dict:
                     engine[key] = _absolutise(engine[key])
     vision = cfg.get("vision")
     if isinstance(vision, dict):
-        for key in ("wemm_runtime", "wemm_models"):
+        for key in ("wemm_runtime", "wemm_models", "lfm3_models"):
             if vision.get(key):
                 vision[key] = _absolutise(vision[key])
     for model in cfg.get("models") or []:
@@ -156,10 +157,14 @@ def require_project(slug: str) -> Path:
     return d
 
 def ffmpeg_bin() -> str:
-    return env("FORGE_FFMPEG", "ffmpeg") or "ffmpeg"
+    from .bootstrap import ffmpeg
+    found = ffmpeg()
+    return str(found) if found else env("FORGE_FFMPEG", "ffmpeg") or "ffmpeg"
 
 def ffprobe_bin() -> str:
-    return env("FORGE_FFPROBE", "ffprobe") or "ffprobe"
+    from .bootstrap import ffprobe
+    found = ffprobe()
+    return str(found) if found else env("FORGE_FFPROBE", "ffprobe") or "ffprobe"
 
 def port() -> int:
     try:
