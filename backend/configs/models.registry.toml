@@ -188,9 +188,9 @@ adapter = "tts_engines"
 required_device = "cuda"
 supported_devices = ["cuda"]
 vram_mb = 4500
-download_bytes = 1029544415
-installed_bytes = 1029544415
-staging_bytes = 1029544415
+download_bytes = 1029549251
+installed_bytes = 1029549251
+staging_bytes = 1029549251
 runtime = { kind = "venv", name = "kitten_tts2", packages = ["kittenml==0.9.9", "torch==2.8.0", "torchaudio==2.8.0", "numpy>=1.26,<2", "soundfile>=0.12"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
 config = { "paths.kitten_tts2_root" = "{models}/KittenTTS2", "paths.kitten_tts2_python" = "{data}/runtimes/kitten_tts2/Scripts/python.exe", "paths.kitten_tts2_model" = "{models}/KittenTTS2/models/kitten-tts-2", "paths.kitten_tts2_hf_home" = "{models}/KittenTTS2/models/hf-cache" }
 recognize = ["KittenTTS2/models/kitten-tts-2/lm/model-ternary.safetensors", "KittenTTS2/models/kitten-tts-2/config.json"]
@@ -370,21 +370,21 @@ sha256 = "e0997e6f1e278fb66baf96204fc3bbeb3da0785d5433d3a57ad88fb812b162d3"
 path = "voices/03_radio_dj_smooth_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/03_radio_dj_smooth_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/03_radio_dj_smooth_male.npz"
-size = 3596
+size = 3692
 sha256 = "da3772dbee7b41748d142fffada9cf64237018f5cc4993c2094a39214f7a51e9"
 
 [[model.files]]
 path = "voices/06_elderly_professor_wise_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/06_elderly_professor_wise_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/06_elderly_professor_wise_male.npz"
-size = 3596
+size = 3688
 sha256 = "069ca100db5ccd472422dd29df6bf7328208db8bc744bd46d3c90961ab27dcc4"
 
 [[model.files]]
 path = "voices/11_stern_military_officer_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/11_stern_military_officer_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/11_stern_military_officer_female.npz"
-size = 3596
+size = 3692
 sha256 = "9eea57c36ad15efb154fa5bdcd15504e943a14fee90bb86085386b33a996d183"
 
 [[model.files]]
@@ -503,7 +503,7 @@ sha256 = "1f2fef25921be7dad12faab0793387e53b250fc7e78f8197e4f2285b6cf5b828"
 path = "voices/17_dramatic_stage_actor_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/17_dramatic_stage_actor_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/17_dramatic_stage_actor_male.npz"
-size = 3596
+size = 3692
 sha256 = "fc1e441a8b6b940a328c6207b415d1e89b94ba64cc119531b00d93231d3055a2"
 
 [[model.files]]
@@ -573,7 +573,7 @@ sha256 = "8aa5bcb15c3b620b5c25d2dbfe0342cb921065f14289dfe7fb6aaa1c634a413e"
 path = "voices/18_warm_storyteller_cozy_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/18_warm_storyteller_cozy_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/18_warm_storyteller_cozy_female.npz"
-size = 3596
+size = 3692
 sha256 = "4e660e6e8d4e31af50a3e241b410b84027271c3b91516f23c968f9e51067405a"
 
 [[model.files]]
@@ -699,7 +699,7 @@ sha256 = "a1816e9e98831daba7613e2e17f651774f477ff0a28a1a3742ae617af6e64b80"
 path = "voices/21_warm_grandfather_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/21_warm_grandfather_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/21_warm_grandfather_male.npz"
-size = 3596
+size = 3688
 sha256 = "e9392a3ccb2e0b2c1c60abaa52bf95dc275724b5c8d6b579568be4f8ebee4439"
 
 [[model.files]]
@@ -748,7 +748,7 @@ sha256 = "e22b535c1e12dd999bea191793d981c6ba1668695922276d698a1171ba4d2ffa"
 path = "voices/22_elderly_grandmother_soft_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/22_elderly_grandmother_soft_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/22_elderly_grandmother_soft_female.npz"
-size = 3596
+size = 3692
 sha256 = "8e492a34d2d1329d524e3255929049eaeb62ba9d2605ce9e6147e004c8044dcc"
 
 [[model.files]]
@@ -811,203 +811,203 @@ sha256 = "9abbe26359c06e9590bd1e62f16ea322307cbb7f974fd63791f9cd050ed9af45"
 path = "voices/24_gentle_librarian_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/24_gentle_librarian_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/24_gentle_librarian_male.npz"
-size = 3596
+size = 3692
 sha256 = "1a14d4925350564b594190adb4611127a10f5a7194f4bd63cd0b659c9571494d"
 
 [[model.files]]
 path = "voices/29_soothing_nurse_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/29_soothing_nurse_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/29_soothing_nurse_female.npz"
-size = 3596
+size = 3688
 sha256 = "a929b252a2ee515bf86c1902bedf82cc497f3daf4d23359c257157d320a00f0f"
 
 [[model.files]]
 path = "voices/42_distinguished_elderly_diplomat_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/42_distinguished_elderly_diplomat_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/42_distinguished_elderly_diplomat_male.npz"
-size = 3596
+size = 3688
 sha256 = "8ec517dc22c04a2281fd08f03b7e5883bd69ef2d9513f8875470e4fd77c0c786"
 
 [[model.files]]
 path = "voices/43_hushed_museum_guide_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/43_hushed_museum_guide_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/43_hushed_museum_guide_female.npz"
-size = 3596
+size = 3692
 sha256 = "9e7bc2dea4cc2995c6422b57f4a5dcbf3a94f222598ebcb33c7c4d2300361009"
 
 [[model.files]]
 path = "voices/46_grizzled_war_veteran_gravelly_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/46_grizzled_war_veteran_gravelly_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/46_grizzled_war_veteran_gravelly_male.npz"
-size = 3596
+size = 3688
 sha256 = "6ed50bea1b19b13a9ee6ec638d7c294f51cdb4bb7c9135c00c409e9b071e4fd0"
 
 [[model.files]]
 path = "voices/48_gentle_yoga_instructor_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/48_gentle_yoga_instructor_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/48_gentle_yoga_instructor_female.npz"
-size = 3596
+size = 3692
 sha256 = "ed0d5ea2473addece1e26458985e3a028c29eb4332f7c9bcf6eae4082e531262"
 
 [[model.files]]
 path = "voices/54_dreamy_poet_soft_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/54_dreamy_poet_soft_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/54_dreamy_poet_soft_male.npz"
-size = 3596
+size = 3692
 sha256 = "fbc8ec0653f35dd3df3f0d795dfa5616fb234e56f1ae93d020340a956eaf983b"
 
 [[model.files]]
 path = "voices/55_somber_historian_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/55_somber_historian_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/55_somber_historian_female.npz"
-size = 3596
+size = 3692
 sha256 = "69e546eceb6add67418b948e381dc36d4054be99d7fd651b7c1f988e6b428690"
 
 [[model.files]]
 path = "voices/63_rumbling_blues_musician_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/63_rumbling_blues_musician_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/63_rumbling_blues_musician_male.npz"
-size = 3596
+size = 3692
 sha256 = "bb149fe55bc2d6df4d49048f330d6d11b78c5d12e26b16294c89efcdd5d32e36"
 
 [[model.files]]
 path = "voices/73_hushed_museum_guide_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/73_hushed_museum_guide_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/73_hushed_museum_guide_male.npz"
-size = 3596
+size = 3692
 sha256 = "9f407ed77f0908ff86384ca23d524353a6c8f7587cbeeb6d340415c59a80572a"
 
 [[model.files]]
 path = "voices/76_weathered_radio_journalist_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/76_weathered_radio_journalist_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/76_weathered_radio_journalist_female.npz"
-size = 3596
+size = 3692
 sha256 = "d67671fe7df438716d010f3be5a05eb15c8ec16de6ad477b981cc3fb6d7814a5"
 
 [[model.files]]
 path = "voices/79_hushed_conspirator_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/79_hushed_conspirator_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/79_hushed_conspirator_female.npz"
-size = 3596
+size = 3692
 sha256 = "4c32b6ce2ee89d7d93d04ed26585aa5817442475e692c7147b913bd5d95ecdc0"
 
 [[model.files]]
 path = "voices/80_regal_narrator_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/80_regal_narrator_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/80_regal_narrator_female.npz"
-size = 3596
+size = 3692
 sha256 = "155bc7fd3dc76db618075b7e35bd6d1a6d019d68d384ad2b73b2c34143099ae8"
 
 [[model.files]]
 path = "voices/ar_arabic.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/ar_arabic.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/ar_arabic.npz"
-size = 3596
+size = 3532
 sha256 = "fc5a44c283f1dd63ffbc18118fc90b027789dadc478dfdc18950d07d1679de2e"
 
 [[model.files]]
 path = "voices/controlled_fury_older_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/controlled_fury_older_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/controlled_fury_older_male.npz"
-size = 3596
+size = 3816
 sha256 = "d50f3f98696c3c21a919ab38408b6d468620d89bf2e13b467dac1cf4bd59b3ca"
 
 [[model.files]]
 path = "voices/controlled_fury_young_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/controlled_fury_young_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/controlled_fury_young_female.npz"
-size = 3596
+size = 3532
 sha256 = "418fec8cf41104c8448cb3cfd81ad79afddfbfced5620acb1120fc1f10824f26"
 
 [[model.files]]
 path = "voices/de_german.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/de_german.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/de_german.npz"
-size = 3596
+size = 3532
 sha256 = "b2b05b8e755c945fb0eff5dec5d06dfc9fb2682e9faad9bd33e04634f9ab37d4"
 
 [[model.files]]
 path = "voices/es_spanish.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/es_spanish.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/es_spanish.npz"
-size = 3596
+size = 3548
 sha256 = "08a25005490964a370f5c97b9fee6146f0ef985f2ebd7b5b08616dce9ce08e0b"
 
 [[model.files]]
 path = "voices/exhausted_mechanic_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/exhausted_mechanic_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/exhausted_mechanic_male.npz"
-size = 3596
+size = 3956
 sha256 = "226b4909a4c4af843f52d9459e56a77ac751439c82e6b1515254eb56452fa401"
 
 [[model.files]]
 path = "voices/fr_french.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/fr_french.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/fr_french.npz"
-size = 3596
+size = 3548
 sha256 = "fa959f45986afb783a47a6fff50225e19dc6e12083c6e6abcda45c07363e4e2f"
 
 [[model.files]]
 path = "voices/grieving_young_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/grieving_young_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/grieving_young_male.npz"
-size = 3596
+size = 3884
 sha256 = "6b9f22cfad98065da758f27664e21a155e0d3c5a3ceabba07ca63fd13df592bf"
 
 [[model.files]]
 path = "voices/hi_hindi.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/hi_hindi.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/hi_hindi.npz"
-size = 3596
+size = 3580
 sha256 = "e3502d046a83c2cbc92030164c0ceb88e62ccdb05cd2306087a24520cfdd517a"
 
 [[model.files]]
 path = "voices/hushed_young_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/hushed_young_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/hushed_young_female.npz"
-size = 3596
+size = 4380
 sha256 = "3845397b49fd80530667cad7700b5707da93d4fb177885fdfc5fbe26a5d50cf8"
 
 [[model.files]]
 path = "voices/it_italian.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/it_italian.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/it_italian.npz"
-size = 3596
+size = 3532
 sha256 = "86900c89eb5ba64ececa089f392e2fe2dd533150e126d54a0e4dfefffc9cbe87"
 
 [[model.files]]
 path = "voices/joyful_irish_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/joyful_irish_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/joyful_irish_female.npz"
-size = 3596
+size = 3392
 sha256 = "f74e652200aed14f7c94378ac2b12804d5d2f25e9db09ec021f2a6a9644962c0"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_2_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_2_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_2_female.npz"
-size = 3596
+size = 3808
 sha256 = "aa9db4baf49fe0a159724f79d112d78b95047db3d797b6ba4d17c68119003eec"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_2_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_2_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_2_male.npz"
-size = 3596
+size = 3696
 sha256 = "8e7df50efef79cc9679fdd59c8094a9932ecf53ceef077b632836445b9adbf52"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_3_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_3_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_3_female.npz"
-size = 3596
+size = 3592
 sha256 = "1644d038c5de111ad0d1098f91918eb88064998f25c5674903cfcb660580a62c"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_3_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_3_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_3_male.npz"
-size = 3596
+size = 3580
 sha256 = "ecb8089534b84bbed17cdb888dfeac879f354a6ad8a6041b9528c8f915345570"
 
 [[model.files]]
@@ -1021,70 +1021,70 @@ sha256 = "5cfaa87ec6a0059e461e83c61e0ba88636afb4eb17160cf9fb0d5ed19efbfc10"
 path = "voices/kitten_v08_voice_4_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_4_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_4_male.npz"
-size = 3596
+size = 3768
 sha256 = "d77cc1848293a8aae0057a156aa39c034b62876b7cc619c36162891eba2e26ac"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_5_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_5_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_5_female.npz"
-size = 3596
+size = 3692
 sha256 = "10fe2937b11a37cfaeb36fa6c7884a737dbe50b42c3bfd9907ba62135ca8165c"
 
 [[model.files]]
 path = "voices/kitten_v08_voice_5_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_5_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_5_male.npz"
-size = 3596
+size = 3736
 sha256 = "1d48cb37eef54048e04531f021e1ce562c88dc59d7ad9a0ce31824c0b570ca16"
 
 [[model.files]]
 path = "voices/playful_professional_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/playful_professional_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/playful_professional_female.npz"
-size = 3596
+size = 3672
 sha256 = "007cd13c7164ee816f09f20802700494b103cdbfe59df6f7ea5eac9cb2e40505"
 
 [[model.files]]
 path = "voices/playful_smooth_young_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/playful_smooth_young_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/playful_smooth_young_male.npz"
-size = 3596
+size = 3604
 sha256 = "c380f944a6407a7c92e78181e0779e19c14e1c3083b0731de5df01ab9b539239"
 
 [[model.files]]
 path = "voices/pt_portuguese.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/pt_portuguese.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/pt_portuguese.npz"
-size = 3596
+size = 3532
 sha256 = "eacf9c72238e63eb9f64c5dcde465de8fc16a605a6df069ba3b3e10c428338ec"
 
 [[model.files]]
 path = "voices/ru_russian.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/ru_russian.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/ru_russian.npz"
-size = 3596
+size = 3532
 sha256 = "1303a75952015e0accfca8c6f76233610cdcd0d1943244662dfe6b77878cef2d"
 
 [[model.files]]
 path = "voices/southern_elderly_female.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/southern_elderly_female.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/southern_elderly_female.npz"
-size = 3596
+size = 4240
 sha256 = "dde8bd24fd1c15d85e66fc026df7ba6fe1087fdbb58c06b7793059405342f981"
 
 [[model.files]]
 path = "voices/tender_older_male.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/tender_older_male.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/tender_older_male.npz"
-size = 3596
+size = 4168
 sha256 = "7ada88acc7928108f9365972eccd9f9a60235e3b88f0ace3597e370ef27c1ec4"
 
 [[model.files]]
 path = "voices/zh_chinese.npz"
 dest = "KittenTTS2/models/kitten-tts-2/voices/zh_chinese.npz"
 url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/zh_chinese.npz"
-size = 3596
+size = 3580
 sha256 = "4a12244d60989f16f01e2373b7954655a4750edc145acb8c3672a8926039d3da"
 
 [[model]]

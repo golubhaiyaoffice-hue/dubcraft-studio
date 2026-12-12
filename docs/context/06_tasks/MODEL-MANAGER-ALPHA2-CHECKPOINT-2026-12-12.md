@@ -206,3 +206,29 @@ $env:FILMCRAFT_CONTROL_TOKEN = -join ((1..64) | ForEach-Object { '{0:x}' -f (Get
 - `cargo build -p filmcraft`: succeeded.
 - Local commit: `12a9afc` (19 files, +6310/−118). Not pushed.
 - This docs-only follow-up records the checkpoint commit hash.
+
+## 14. Task 02 real import and inference verification (2026-12-12)
+
+- Imported the owner's existing KittenTTS2 bundle from `D:\AI_Models\TTS\KittenTTS2`
+  (127 files, 1,029,549,251 bytes). No download and no modification of external files.
+- Fixed three blockers found by the real workflow:
+  1. 46 Kitten voice entries had a placeholder size (3596) instead of the verified size
+     from `kitten-voices.tsv`; SHA-256 values were already correct. Totals were recomputed.
+  2. `install_state.verify()` always used manifest destinations, so every imported external
+     file was reported missing. It now uses the ledger's recorded file paths and root.
+  3. An imported installation with a usable external `.venv` was still reported
+     `runtime-required`, and its Python path was not bound. Import now detects the runtime,
+     records `runtime_state = ready`, and binds the provider's `*_python` key.
+- Native Model Manager: licence accepted in the UI, Installed tab shows KittenTTS 2,
+  "Verify files & runtime" succeeds with Python 3.11.9 / torch 2.9.0+cu128 /
+  NVIDIA GeForce RTX 5080.
+- Voice Studio: KittenTTS 2 appears and is selectable. Removing the app config/ledger and
+  pressing Refresh changed the list to "No TTS engine is installed"; re-importing and
+  pressing Refresh restored KittenTTS 2 in the same app session. No restart needed.
+- Real inference: Hindi text, 3.52 s, 48 kHz mono WAV, 337,998 bytes, engine `kitten_tts2`,
+  job payload `device: cuda`. UI showed GPU 36% and 8.5/16 GiB VRAM during generation.
+  Sample copied to `D:\dubcraft-work\kitten-hi-test.wav`.
+- The OS folder-picker dialog could not be driven by the control channel; folder selection
+  was submitted through the same backend import route after the native licence step. The
+  rest of the workflow (status, test, Voice Studio, inference) was verified in the UI.
+- Focused tests: 15 passed. Machine: RTX 5080 16 GB.

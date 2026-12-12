@@ -430,6 +430,10 @@ def bindings(entry: dict, *, runtime: dict, roots: dict | None = None) -> dict[s
         resolved = _binding_value(entry, str(value), runtime=runtime, roots=roots)
         if resolved:
             out[str(key)] = resolved
+    if runtime.get("python"):
+        for key in (entry.get("config") or {}):
+            if str(key).endswith("python"):
+                out[str(key)] = str(runtime["python"])
     return out
 
 
@@ -550,8 +554,13 @@ def import_existing(entry: dict, source: str, *, license_accepted: bool = False,
         raise InstallError("MODEL_IMPORT_PATH", "Choose an absolute folder path.", retryable=False)
     progress({"stage": "verify", "detail": f"Inspecting {source_path}…"})
     matches, roots = match_import(entry, source_path)
-    runtime = {"state": "import-required", "kind": (entry.get("runtime") or {}).get("kind") or "none",
-               "reason": (entry.get("runtime") or {}).get("reason")}
+    python = next((root / ".venv" / "Scripts" / "python.exe" for root in roots.values()
+                   if (root / ".venv" / "Scripts" / "python.exe").is_file()), None)
+    kind = (entry.get("runtime") or {}).get("kind") or "none"
+    runtime = ({"state": "ready", "kind": kind, "python": str(python)}
+               if python and kind == "venv"
+               else {"state": "import-required", "kind": kind,
+                     "reason": (entry.get("runtime") or {}).get("reason")})
     applied = bindings(entry, runtime=runtime, roots=roots)
     if applied:
         model_config.apply(applied)
@@ -563,8 +572,10 @@ def import_existing(entry: dict, source: str, *, license_accepted: bool = False,
     row = install_state.record(entry["id"], {
         "model": entry["id"], "version": entry.get("revision"), "source": str(source_path),
         "source_kind": "import", "owned": False, "imported": True,
-        "root": str(source_path), "files": files, "runtime": runtime,
-        "runtime_state": "import-required" if (entry.get("runtime") or {}).get("kind") in ("venv", "import-only") else "external",
+        "root": str(next((root for root in roots.values()
+                          if (root / ".venv" / "Scripts" / "python.exe").is_file()), source_path)),
+        "files": files, "runtime": runtime,
+        "runtime_state": runtime.get("state") if runtime.get("kind") in ("venv", "import-only") else "external",
         "runtime_owned": False, "config": applied, "license": entry.get("license"),
         "license_accepted_at": iso_now() if entry.get("license_acceptance") else None,
         "health": {"state": "files-verified", "at": iso_now(),

@@ -97,6 +97,19 @@ def target_path(dest: str) -> Path:
 
 
 def files(entry: dict) -> list[dict]:
+    """Files to verify: the ledger's recorded paths, else manifest destinations.
+
+    An imported installation lives outside model storage, so its recorded paths
+    are authoritative. Using manifest destinations would report every imported
+    file as missing.
+    """
+    recorded = row(str(entry.get("id") or ""))
+    if recorded and recorded.get("files"):
+        out = []
+        for item in recorded["files"]:
+            if isinstance(item, dict) and item.get("path"):
+                out.append({**item, "target": Path(str(item["path"]))})
+        return out
     out = []
     for item in entry.get("files") or []:
         if not isinstance(item, dict):
@@ -186,6 +199,9 @@ def state(entry: dict) -> dict:
 
 
 def root_for(entry: dict) -> Path | None:
+    recorded = row(str(entry.get("id") or ""))
+    if recorded and recorded.get("root"):
+        return Path(str(recorded["root"]))
     files_list = files(entry)
     if not files_list:
         return None

@@ -173,18 +173,44 @@ def test_import_matches_an_existing_folder_and_writes_config(env):
                  {"path": "a.txt", "dest": "Demo/a.txt", "size": len(data), "sha256": _sha(data)},
                  {"path": "b.txt", "dest": "Demo/sub/b.txt", "size": len(nested), "sha256": _sha(nested)},
              ],
-             "config": {"paths.demo_model": "{models}/Demo"},
-             "runtime": {"kind": "none"}}
+             "config": {"paths.demo_model": "{models}/Demo",
+                        "paths.demo_python": "{data}/runtimes/demo/Scripts/python.exe"},
+             "runtime": {"kind": "venv", "name": "demo"}}
     source = env / "external" / "Demo"
     (source / "sub").mkdir(parents=True)
+    (source / ".venv" / "Scripts").mkdir(parents=True)
+    (source / ".venv" / "Scripts" / "python.exe").write_bytes(b"")
     (source / "a.txt").write_bytes(data)
     (source / "sub" / "b.txt").write_bytes(nested)
     result = installer.import_existing(entry, str(source))
     assert result["matched"] == 2
     assert result["roots"] == {"Demo": str(source)}
     assert model_config.value("paths.demo_model") == str(source)
+    python = source / ".venv" / "Scripts" / "python.exe"
+    assert model_config.value("paths.demo_python") == str(python)
     row = install_state.row("demo")
     assert row["owned"] is False and row["imported"] is True
+    assert row["runtime_state"] == "ready" and row["runtime"]["python"] == str(python)
+
+
+def test_imported_files_are_verified_from_the_ledger(env):
+    data = b"external weights"
+    source = env / "external-model" / "model.bin"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(data)
+    entry = {"id": "demo", "status": "installable", "display": "Demo",
+             "files": [{"path": "model.bin", "dest": "Demo/model.bin", "size": len(data),
+                        "sha256": _sha(data)}],
+             "config": {}, "runtime": {"kind": "none"}}
+    install_state.record("demo", {"owned": False, "imported": True, "root": str(source.parent),
+                                  "files": [{"path": str(source), "size": len(data),
+                                             "sha256": _sha(data)}],
+                                  "runtime_state": "external",
+                                  "health": {"state": "files-verified"}})
+    assert install_state.verify(entry, deep=True)["ok"]
+    assert install_state.state(entry)["status"] == "installed-untested"
+    source.unlink()
+    assert install_state.state(entry)["status"] == "needs-repair"
 
 
 def test_import_refuses_an_incomplete_folder(env):

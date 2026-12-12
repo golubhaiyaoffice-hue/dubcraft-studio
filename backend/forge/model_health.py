@@ -18,7 +18,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from . import install_state
+from . import install_state, model_config
 from .installer import venv_python
 from .manifest import iso_now
 
@@ -37,10 +37,20 @@ def _runtime_check(entry: dict, timeout: int = 120) -> dict:
     name = str(runtime.get("name") or "")
     if runtime.get("kind") != "venv" or not name:
         return {"id": "runtime", "status": "skip", "detail": "This model has no app-managed runtime."}
-    python = venv_python(name)
-    if not python.is_file():
+    candidates = [venv_python(name)]
+    for key in (entry.get("config") or {}):
+        if str(key).endswith("python"):
+            configured = model_config.value(str(key))
+            if configured:
+                candidates.append(Path(configured))
+    recorded = install_state.row(str(entry.get("id") or "")) or {}
+    if recorded.get("root"):
+        candidates.append(Path(str(recorded["root"])) / ".venv" / "Scripts" / "python.exe")
+    python = next((candidate for candidate in candidates if candidate.is_file()), None)
+    if python is None:
         return {"id": "runtime", "status": "fail",
-                "detail": f"The runtime interpreter is missing at {python}."}
+                "detail": "The provider runtime interpreter was not found at any of: "
+                          + ", ".join(str(candidate) for candidate in candidates)}
     module = PROVIDER_IMPORTS.get(str(entry.get("id")))
     import_line = f"import {module}" if module else "import sys"
     code = (
