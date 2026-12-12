@@ -1,0 +1,1802 @@
+# DubCraft Studio model install registry.
+# Generated from verified upstream metadata on 2026-12-12. Do not invent entries.
+# status: installable | import-only | catalog-only
+schema = 1
+
+[[model]]
+id = "libra"
+family = "libra"
+variant = "default"
+display = "Libra TTS · 0.3B"
+description = "Fast multilingual speech synthesis with eight built-in voices."
+category = "tts"
+status = "installable"
+source = "https://huggingface.co/Ekam/Libra-TTS"
+source_kind = "huggingface"
+revision = "a29b9e64155bffd08966f180502ca412cb358c92"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/Ekam/Libra-TTS"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["script-dub", "voice-studio"]
+capabilities = ["tts"]
+languages = ["en", "zh", "ja", "ko", "de", "fr", "es", "it", "pt", "ru", "ar", "hi", "pa", "bn", "ur", "id"]
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 3400
+download_bytes = 999382207
+installed_bytes = 999382207
+staging_bytes = 999382207
+runtime = { kind = "venv", name = "libra", packages = ["torch==2.8.0", "torchaudio==2.8.0", "numpy>=1.26,<2", "soundfile>=0.12", "libra-tts @ https://github.com/ekambrar100/Libra-TTS/archive/2642632179db91866041ba1a90d0988705217a09.tar.gz#sha256=ce673cd7b1cdf4f66d8d0f0f4493f7d008de7a9681da5f41cb512d07e79a327b"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "paths.libra_model" = "{models}/Libra-TTS", "paths.libra_python" = "{data}/runtimes/libra/Scripts/python.exe" }
+recognize = ["Libra-TTS/model.safetensors", "Libra-TTS/codec.safetensors", "Libra-TTS/config.json"]
+health = { kind = "tts", adapter = "libra", text = "DubCraft model check.", min_bytes = 4800 }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "model.safetensors"
+dest = "Libra-TTS/model.safetensors"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/model.safetensors"
+size = 614335540
+sha256 = "f57fbe7cf62a429e470a7b90b4ad5ca4405ae909d17db6f641c5b9cec1ed9ec2"
+
+[[model.files]]
+path = "codec.safetensors"
+dest = "Libra-TTS/codec.safetensors"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/codec.safetensors"
+size = 373485748
+sha256 = "6e943a7e31d72f3d51e012562756af941a7a01b60eb42c9a32f4fc166d62c00c"
+
+[[model.files]]
+path = "config.json"
+dest = "Libra-TTS/config.json"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/config.json"
+size = 5117
+sha256 = "d303cca62a64645eab90a33701efeb4a8651bcc1f0cb8a9f1938a8d072a27bab"
+
+[[model.files]]
+path = "tokenizer.json"
+dest = "Libra-TTS/tokenizer.json"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/tokenizer.json"
+size = 11424108
+sha256 = "21cbba93fc2b3723c68db44ba5a8ff1a22a3f7bed34a5adbd5a165e17fff551c"
+
+[[model.files]]
+path = "frontend/en_lexicon.tsv"
+dest = "Libra-TTS/frontend/en_lexicon.tsv"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/frontend/en_lexicon.tsv"
+size = 10847
+sha256 = "38bef48d028c75d0a2ac140d5411d90ce4efc58ac9f79a9ccb0506e060f749f3"
+
+[[model.files]]
+path = "frontend/en_acronyms.txt"
+dest = "Libra-TTS/frontend/en_acronyms.txt"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/frontend/en_acronyms.txt"
+size = 1999
+sha256 = "b822dfe17a9d52285954a2962a6405805ba8aa24719931e75466c1d5a49bfda5"
+
+[[model.files]]
+path = "frontend/zh_rare_tokens.json"
+dest = "Libra-TTS/frontend/zh_rare_tokens.json"
+url = "https://huggingface.co/Ekam/Libra-TTS/resolve/a29b9e64155bffd08966f180502ca412cb358c92/frontend/zh_rare_tokens.json"
+size = 118848
+sha256 = "87edf2f08cdb9db1b3632b5004fcb7dd449d364b7c9766967f790985a9cf2cd3"
+
+[[model]]
+id = "voxcpm2"
+family = "voxcpm2"
+variant = "default"
+display = "VoxCPM2"
+description = "Multilingual voice cloning and voice design with a retained CUDA worker."
+category = "tts"
+status = "installable"
+source = "https://huggingface.co/openbmb/VoxCPM2"
+source_kind = "huggingface"
+revision = "7936080b41163874f38610f46f438e2c0757f9fd"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/openbmb/VoxCPM2"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["script-dub", "voice-studio"]
+capabilities = ["tts", "voice_clone"]
+languages = ["zh", "hi", "en"]
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 8000
+download_bytes = 4960722408
+installed_bytes = 4960722408
+staging_bytes = 4960722408
+runtime = { kind = "venv", name = "voxcpm", packages = ["voxcpm==2.0.3", "torch==2.8.0", "torchaudio==2.8.0", "numpy>=1.26,<2", "soundfile>=0.12"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "paths.voxcpm_model" = "{models}/VoxCPM2", "paths.voxcpm_python" = "{data}/runtimes/voxcpm/Scripts/python.exe" }
+recognize = ["VoxCPM2/model.safetensors", "VoxCPM2/audiovae.pth", "VoxCPM2/config.json"]
+health = { kind = "tts", adapter = "voxcpm2", text = "DubCraft model check.", min_bytes = 4800 }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "model.safetensors"
+dest = "VoxCPM2/model.safetensors"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/model.safetensors"
+size = 4580080592
+sha256 = "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d"
+
+[[model.files]]
+path = "audiovae.pth"
+dest = "VoxCPM2/audiovae.pth"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/audiovae.pth"
+size = 376951122
+sha256 = "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1"
+
+[[model.files]]
+path = "config.json"
+dest = "VoxCPM2/config.json"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/config.json"
+size = 4336
+sha256 = "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c"
+
+[[model.files]]
+path = "special_tokens_map.json"
+dest = "VoxCPM2/special_tokens_map.json"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/special_tokens_map.json"
+size = 1632
+sha256 = "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+
+[[model.files]]
+path = "tokenization_voxcpm2.py"
+dest = "VoxCPM2/tokenization_voxcpm2.py"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/tokenization_voxcpm2.py"
+size = 2895
+sha256 = "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729"
+
+[[model.files]]
+path = "tokenizer.json"
+dest = "VoxCPM2/tokenizer.json"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/tokenizer.json"
+size = 3676772
+sha256 = "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20"
+
+[[model.files]]
+path = "tokenizer_config.json"
+dest = "VoxCPM2/tokenizer_config.json"
+url = "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/tokenizer_config.json"
+size = 5059
+sha256 = "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b"
+
+[[model]]
+id = "kitten_tts2"
+family = "kitten_tts2"
+variant = "default"
+display = "KittenTTS 2"
+description = "Hindi and English speech synthesis with built-in and reference voices."
+category = "tts"
+status = "installable"
+source = "https://huggingface.co/KittenML/kitten-tts-2"
+source_kind = "huggingface"
+revision = "c93cb7c271baa51d9ae8204d5277988906f235a2"
+license = "KittenTTS 2 upstream licence (review LICENSE.md)"
+license_url = "https://huggingface.co/KittenML/kitten-tts-2"
+license_acceptance = true
+gated = false
+vram_verified = false
+workspaces = ["script-dub", "voice-studio"]
+capabilities = ["tts", "voice_clone"]
+languages = ["hi", "en"]
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 4500
+download_bytes = 1029544415
+installed_bytes = 1029544415
+staging_bytes = 1029544415
+runtime = { kind = "venv", name = "kitten_tts2", packages = ["kittenml==0.9.9", "torch==2.8.0", "torchaudio==2.8.0", "numpy>=1.26,<2", "soundfile>=0.12"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "paths.kitten_tts2_root" = "{models}/KittenTTS2", "paths.kitten_tts2_python" = "{data}/runtimes/kitten_tts2/Scripts/python.exe", "paths.kitten_tts2_model" = "{models}/KittenTTS2/models/kitten-tts-2", "paths.kitten_tts2_hf_home" = "{models}/KittenTTS2/models/hf-cache" }
+recognize = ["KittenTTS2/models/kitten-tts-2/lm/model-ternary.safetensors", "KittenTTS2/models/kitten-tts-2/config.json"]
+health = { kind = "tts", adapter = "kitten_tts2", text = "DubCraft model check.", min_bytes = 4800 }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+note = "The adapter's built-in voice roster must be verified against this model's voices before it is marked ready."
+
+[[model.files]]
+path = "config.json"
+dest = "KittenTTS2/models/kitten-tts-2/config.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/config.json"
+size = 2435
+sha256 = "1b9ec1e0fe936b6233c0f25a984af52b1860f1704a7ad725f1d6aaa114a52599"
+
+[[model.files]]
+path = "decoders/student_w4.pt"
+dest = "KittenTTS2/models/kitten-tts-2/decoders/student_w4.pt"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/decoders/student_w4.pt"
+size = 38817934
+sha256 = "7e585c64b6e0d220c155b0a8ff2d3c1446e1c7b2c59800c38a11dc5aaf270560"
+
+[[model.files]]
+path = "lm/added_tokens.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/added_tokens.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/added_tokens.json"
+size = 157239
+sha256 = "f757d3b2e5381b23765a7177bb76afd6f44f3ac8e9eb585fc39333e4769001f3"
+
+[[model.files]]
+path = "lm/config.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/config.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/config.json"
+size = 1359
+sha256 = "91378d01ae13755f130e3b714abfe57e8a48d15a88fc0d3a1414f30af76d3f2b"
+
+[[model.files]]
+path = "lm/generation_config.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/generation_config.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/generation_config.json"
+size = 214
+sha256 = "d3e057bbca66b92f33a8bdc6a1301014e0e4ab69b3b3fd2e442d9fe0c69f3431"
+
+[[model.files]]
+path = "lm/merges.txt"
+dest = "KittenTTS2/models/kitten-tts-2/lm/merges.txt"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/merges.txt"
+size = 1671853
+sha256 = "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+
+[[model.files]]
+path = "lm/model-ternary.safetensors"
+dest = "KittenTTS2/models/kitten-tts-2/lm/model-ternary.safetensors"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/model-ternary.safetensors"
+size = 954467780
+sha256 = "ca8b3b79f405d809829691fce021d17ed8f80c48725ed58e3be619e2a5a2098e"
+
+[[model.files]]
+path = "lm/special_tokens_map.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/special_tokens_map.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/special_tokens_map.json"
+size = 450
+sha256 = "a67cddf2259d77b5021cfa9a5608e60779f19c4828567b2ae46604f23fc0c569"
+
+[[model.files]]
+path = "lm/tokenizer.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/tokenizer.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/tokenizer.json"
+size = 12649770
+sha256 = "99644fcf19a9aff57b247b4e56fffe878c65d9c230d21a46caf9acf8f54d31d7"
+
+[[model.files]]
+path = "lm/tokenizer_config.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/tokenizer_config.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/tokenizer_config.json"
+size = 1166768
+sha256 = "ce07c343b7bb1d9b822475beb46e39b3883706bfb5bbc3d080142ccd321beea3"
+
+[[model.files]]
+path = "lm/vocab.json"
+dest = "KittenTTS2/models/kitten-tts-2/lm/vocab.json"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/lm/vocab.json"
+size = 2776833
+sha256 = "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+
+[[model.files]]
+path = "speaker/model.safetensors"
+dest = "KittenTTS2/models/kitten-tts-2/speaker/model.safetensors"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/speaker/model.safetensors"
+size = 17418240
+sha256 = "c435292860671aa96e94bd19fcea055241c8ef05548e1e441a659b2bfd79fad5"
+
+[[model.files]]
+path = "voices/001_news_anchor_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/001_news_anchor_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/001_news_anchor_female.npz"
+size = 3596
+sha256 = "bd5c3fa52a8e248461a5dd2a2f67a68a55d2a658da832e578a479af55d904d2d"
+
+[[model.files]]
+path = "voices/004_airport_announcer.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/004_airport_announcer.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/004_airport_announcer.npz"
+size = 3596
+sha256 = "c3cdc027ee9ff3180555bc3e105f4512ed7198d10c65956da404a83c3def3e58"
+
+[[model.files]]
+path = "voices/005_weather_presenter_cheerful.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/005_weather_presenter_cheerful.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/005_weather_presenter_cheerful.npz"
+size = 3596
+sha256 = "20b72de9249347969b9a1b61f880df0ee9b74110ff3712ba94327049d657f659"
+
+[[model.files]]
+path = "voices/006_pilot_cabin_announcement.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/006_pilot_cabin_announcement.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/006_pilot_cabin_announcement.npz"
+size = 3596
+sha256 = "3d117dfd19a52a4ea7ea3fafd497626bb7b192cb527199af9a365cddf2081e56"
+
+[[model.files]]
+path = "voices/008_grandma_bedtime_story.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/008_grandma_bedtime_story.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/008_grandma_bedtime_story.npz"
+size = 3596
+sha256 = "01eb5052fc32687695be46d5f0292181f33bda8394e50e3c86b70390a26f40df"
+
+[[model.files]]
+path = "voices/010_audiobook_narrator_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/010_audiobook_narrator_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/010_audiobook_narrator_female.npz"
+size = 3596
+sha256 = "0bd0f66de8afaa63b76ebc9c0d86ba72e494df0fe4a72136e5e6862e963bd9ba"
+
+[[model.files]]
+path = "voices/012_fairytale_narrator_whimsical.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/012_fairytale_narrator_whimsical.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/012_fairytale_narrator_whimsical.npz"
+size = 3596
+sha256 = "5aaff28cf2b14fe9e15571767a3fee3d49db3c5216c3efa0035801a0aa235b41"
+
+[[model.files]]
+path = "voices/019_bored_teenager.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/019_bored_teenager.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/019_bored_teenager.npz"
+size = 3596
+sha256 = "17605e64628a6b02d55bc0018f58bba90178d495155df73c20f09013394af1ff"
+
+[[model.files]]
+path = "voices/020_sarcastic_coworker.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/020_sarcastic_coworker.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/020_sarcastic_coworker.npz"
+size = 3596
+sha256 = "1e3e2cfbf63ff60fd6c2009b23ceb2ec9f464a49d3d2b85a2937b41dbddb645e"
+
+[[model.files]]
+path = "voices/022_nervous_first_date.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/022_nervous_first_date.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/022_nervous_first_date.npz"
+size = 3596
+sha256 = "c411c08f57af45d6f5fb29f551c8ef7d42819eaa0f70111448cbe82b1afc3c37"
+
+[[model.files]]
+path = "voices/023_grief_eulogy.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/023_grief_eulogy.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/023_grief_eulogy.npz"
+size = 3596
+sha256 = "d944a419be54065c2a37909f13bdebcd9e37c126cd56b5f77614078e95f8493d"
+
+[[model.files]]
+path = "voices/027_calm_hostage_negotiator.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/027_calm_hostage_negotiator.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/027_calm_hostage_negotiator.npz"
+size = 3596
+sha256 = "e0997e6f1e278fb66baf96204fc3bbeb3da0785d5433d3a57ad88fb812b162d3"
+
+[[model.files]]
+path = "voices/03_radio_dj_smooth_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/03_radio_dj_smooth_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/03_radio_dj_smooth_male.npz"
+size = 3596
+sha256 = "da3772dbee7b41748d142fffada9cf64237018f5cc4993c2094a39214f7a51e9"
+
+[[model.files]]
+path = "voices/06_elderly_professor_wise_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/06_elderly_professor_wise_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/06_elderly_professor_wise_male.npz"
+size = 3596
+sha256 = "069ca100db5ccd472422dd29df6bf7328208db8bc744bd46d3c90961ab27dcc4"
+
+[[model.files]]
+path = "voices/11_stern_military_officer_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/11_stern_military_officer_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/11_stern_military_officer_female.npz"
+size = 3596
+sha256 = "9eea57c36ad15efb154fa5bdcd15504e943a14fee90bb86085386b33a996d183"
+
+[[model.files]]
+path = "voices/156_news_es.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/156_news_es.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/156_news_es.npz"
+size = 3596
+sha256 = "ad354ff6ea89b00c59c9178e68d383a1d948fc95e523fb8e93da358e1f822934"
+
+[[model.files]]
+path = "voices/157_abuela_es.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/157_abuela_es.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/157_abuela_es.npz"
+size = 3596
+sha256 = "99372b4d2f210ab10011e0c53631651aedc9fa5e9544d43dfdfc948aef1743c7"
+
+[[model.files]]
+path = "voices/158_tango_es.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/158_tango_es.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/158_tango_es.npz"
+size = 3596
+sha256 = "8acb5d0c7c3bfa3c968fa0f90f77de21e345a70043b692e28c91b0bb93fb295e"
+
+[[model.files]]
+path = "voices/161_breakup_sad_es.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/161_breakup_sad_es.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/161_breakup_sad_es.npz"
+size = 3596
+sha256 = "eae065de37c076bacf40866c7e256a5b930b0ea4b6d9174ac4d71511497bebdf"
+
+[[model.files]]
+path = "voices/162_waiter_fr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/162_waiter_fr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/162_waiter_fr.npz"
+size = 3596
+sha256 = "91a286006b15f1becb3f28f31374c839f175d3803e1591d2633d58c5cab69381"
+
+[[model.files]]
+path = "voices/163_documentary_fr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/163_documentary_fr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/163_documentary_fr.npz"
+size = 3596
+sha256 = "c29ce0f472b67018984488ef588822f87453af826fb03c20a0761b17189f40d5"
+
+[[model.files]]
+path = "voices/165_grandmere_recette_fr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/165_grandmere_recette_fr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/165_grandmere_recette_fr.npz"
+size = 3596
+sha256 = "79435b6d33b9c3bf9d3e3137c3322c2d433e33af57de44e3484585f8292499f3"
+
+[[model.files]]
+path = "voices/167_teacher_fr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/167_teacher_fr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/167_teacher_fr.npz"
+size = 3596
+sha256 = "30e84c55b285ad1180960b9f6dc92000565bad5fee7f14b1aede08d0ac7c0f12"
+
+[[model.files]]
+path = "voices/168_train_announcement_de.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/168_train_announcement_de.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/168_train_announcement_de.npz"
+size = 3596
+sha256 = "571e0874ecdfebd7234e634e59d57f5ccaa51c700b2789c11d11983a63179941"
+
+[[model.files]]
+path = "voices/169_kneipe_de.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/169_kneipe_de.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/169_kneipe_de.npz"
+size = 3596
+sha256 = "ba15b41004affe0dd94a18b4736a948102af2ea0fa970ad5a7c352ade86d3558"
+
+[[model.files]]
+path = "voices/171_professor_de.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/171_professor_de.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/171_professor_de.npz"
+size = 3596
+sha256 = "7e139db47f5fdba4571975f6603127f96a6134ed92f91d46fcccb4ddb83256dd"
+
+[[model.files]]
+path = "voices/174_nonna_kitchen_it.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/174_nonna_kitchen_it.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/174_nonna_kitchen_it.npz"
+size = 3596
+sha256 = "2b682a303cae158271848ab0c6c35d90f83eda700b7ed34cc1a766257db1bde5"
+
+[[model.files]]
+path = "voices/175_gondolier_it.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/175_gondolier_it.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/175_gondolier_it.npz"
+size = 3596
+sha256 = "08e160bcf3edfe4b02e0e63b1ab10dadb858f2143bc93d91b8c584ce12db36a4"
+
+[[model.files]]
+path = "voices/176_football_fan_it.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/176_football_fan_it.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/176_football_fan_it.npz"
+size = 3596
+sha256 = "c88c3ce2ba3ab95d85f97125247a270f56c6e9aab54db41c33f130b6d5019acd"
+
+[[model.files]]
+path = "voices/177_fashion_designer_it.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/177_fashion_designer_it.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/177_fashion_designer_it.npz"
+size = 3596
+sha256 = "0d0c55d5c9a9e6381ce267019f8c8c3f942753a80bf9d73c3109393a70efb4ee"
+
+[[model.files]]
+path = "voices/179_opera_tenor_it.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/179_opera_tenor_it.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/179_opera_tenor_it.npz"
+size = 3596
+sha256 = "1f2fef25921be7dad12faab0793387e53b250fc7e78f8197e4f2285b6cf5b828"
+
+[[model.files]]
+path = "voices/17_dramatic_stage_actor_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/17_dramatic_stage_actor_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/17_dramatic_stage_actor_male.npz"
+size = 3596
+sha256 = "fc1e441a8b6b940a328c6207b415d1e89b94ba64cc119531b00d93231d3055a2"
+
+[[model.files]]
+path = "voices/180_beach_pt.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/180_beach_pt.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/180_beach_pt.npz"
+size = 3596
+sha256 = "e413def1e492a8c7895685e79bc70cf0f68695392e8223548f661c6f09737837"
+
+[[model.files]]
+path = "voices/181_fado_pt.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/181_fado_pt.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/181_fado_pt.npz"
+size = 3596
+sha256 = "12ee4b4f6bd4f12fd30f075742953cf234d3be133f1223a1aebd60d582a9d599"
+
+[[model.files]]
+path = "voices/182_business_pt.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/182_business_pt.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/182_business_pt.npz"
+size = 3596
+sha256 = "228027cbc4f342896bb864f3e1bccda80ab4acc31acdd614c7ef3ca77c037480"
+
+[[model.files]]
+path = "voices/183_grandpa_farm_pt.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/183_grandpa_farm_pt.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/183_grandpa_farm_pt.npz"
+size = 3596
+sha256 = "319469558e241d350f4280db8af4c87f4972ece4e7d194c28b68f10db775765a"
+
+[[model.files]]
+path = "voices/185_news_anchor_pt.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/185_news_anchor_pt.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/185_news_anchor_pt.npz"
+size = 3596
+sha256 = "91c4911e066db0955cadb137df52037007b75b8989410e1fb54e8430c0231d9c"
+
+[[model.files]]
+path = "voices/186_babushka_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/186_babushka_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/186_babushka_ru.npz"
+size = 3596
+sha256 = "ea75d462291d6584184b4bdec99efd9a95edcddab9d935e2e057f13b246cd06f"
+
+[[model.files]]
+path = "voices/187_space_control_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/187_space_control_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/187_space_control_ru.npz"
+size = 3596
+sha256 = "7397fdeac1738f40b99b482259e7053ebbcb7290315811dda622703d6d777cf7"
+
+[[model.files]]
+path = "voices/188_literature_teacher_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/188_literature_teacher_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/188_literature_teacher_ru.npz"
+size = 3596
+sha256 = "7b63c56bbf0366e3e2152eaca000d5d9f5ad7d4e0666b1c31b1dc5fd6a638ec8"
+
+[[model.files]]
+path = "voices/189_taxi_driver_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/189_taxi_driver_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/189_taxi_driver_ru.npz"
+size = 3596
+sha256 = "8aa5bcb15c3b620b5c25d2dbfe0342cb921065f14289dfe7fb6aaa1c634a413e"
+
+[[model.files]]
+path = "voices/18_warm_storyteller_cozy_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/18_warm_storyteller_cozy_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/18_warm_storyteller_cozy_female.npz"
+size = 3596
+sha256 = "4e660e6e8d4e31af50a3e241b410b84027271c3b91516f23c968f9e51067405a"
+
+[[model.files]]
+path = "voices/190_hockey_cheer_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/190_hockey_cheer_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/190_hockey_cheer_ru.npz"
+size = 3596
+sha256 = "7dfcf35511e2d819e197b4109ca06d01c079a6708a5404f0a764d2f6827952ba"
+
+[[model.files]]
+path = "voices/191_fairy_tale_ru.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/191_fairy_tale_ru.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/191_fairy_tale_ru.npz"
+size = 3596
+sha256 = "eaa7f2d0a64a2356693296bba4f37bd2e00495cca81d70f9631f16cf744a6264"
+
+[[model.files]]
+path = "voices/192_news_cctv_zh.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/192_news_cctv_zh.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/192_news_cctv_zh.npz"
+size = 3596
+sha256 = "8604ae6935fd0120e31f3a46e925e996a6bae67f9b2741c05b9d393b3e9bb003"
+
+[[model.files]]
+path = "voices/196_xianxia_master_zh.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/196_xianxia_master_zh.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/196_xianxia_master_zh.npz"
+size = 3596
+sha256 = "c4f0b3118d3cad39469dba289a6a416404961db503a9564ea7cb8d95ac44163a"
+
+[[model.files]]
+path = "voices/197_livestream_seller_zh.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/197_livestream_seller_zh.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/197_livestream_seller_zh.npz"
+size = 3596
+sha256 = "442afea593dee8b9bb26491cb303b837387e4e9990f21e87d80215d41bf57433"
+
+[[model.files]]
+path = "voices/198_train_conductor_ja.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/198_train_conductor_ja.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/198_train_conductor_ja.npz"
+size = 3596
+sha256 = "be0a7bf7213e9236d31a7fc1edf8092348ec17759621fe02d6127cad8d582753"
+
+[[model.files]]
+path = "voices/200_anime_heroine_ja.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/200_anime_heroine_ja.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/200_anime_heroine_ja.npz"
+size = 3596
+sha256 = "29b5cdc840a76fb06b3a14395a8a24f2956d89abd21d9f6a205f281de2c9ed81"
+
+[[model.files]]
+path = "voices/201_grandma_ja.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/201_grandma_ja.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/201_grandma_ja.npz"
+size = 3596
+sha256 = "4467645fed232b7b48234be48191d3634c6acf6a61ea23a4075c47e7c1750fda"
+
+[[model.files]]
+path = "voices/202_salaryman_apology_ja.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/202_salaryman_apology_ja.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/202_salaryman_apology_ja.npz"
+size = 3596
+sha256 = "69f68ed7041f3c87a5ba260be73804dd222bd2d2dbe7c15ca108b803f20590fe"
+
+[[model.files]]
+path = "voices/204_news_anchor_ko.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/204_news_anchor_ko.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/204_news_anchor_ko.npz"
+size = 3596
+sha256 = "85d92a9e914c187545881773c612467c67a592e049b0c94d944b67bd61470921"
+
+[[model.files]]
+path = "voices/205_kdrama_confession_ko.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/205_kdrama_confession_ko.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/205_kdrama_confession_ko.npz"
+size = 3596
+sha256 = "270f40242b0c825630d98c447599562948cd124bf93d5d50e097e2a0aff74587"
+
+[[model.files]]
+path = "voices/208_grandpa_advice_ko.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/208_grandpa_advice_ko.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/208_grandpa_advice_ko.npz"
+size = 3596
+sha256 = "670b2c4184f3c0f2e82b4428ec49f3ce939effc4c0569d604079e845365e1f14"
+
+[[model.files]]
+path = "voices/210_news_ar.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/210_news_ar.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/210_news_ar.npz"
+size = 3596
+sha256 = "ee6f464475cbc1134046d27dce95e3fbe32b893f384e4f7ab6ac5302d3110dcb"
+
+[[model.files]]
+path = "voices/213_mother_ar.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/213_mother_ar.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/213_mother_ar.npz"
+size = 3596
+sha256 = "e0fc26fb59d21743b5621eefb13125a75b0649ee3208022d5ed6fdf0b248fe47"
+
+[[model.files]]
+path = "voices/215_falconer_ar.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/215_falconer_ar.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/215_falconer_ar.npz"
+size = 3596
+sha256 = "ca33c7312ec99ad840bac7e8779120c6be48f2c5f9334ee0cc5957b5dfc02e6f"
+
+[[model.files]]
+path = "voices/217_dadi_kahani_hi.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/217_dadi_kahani_hi.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/217_dadi_kahani_hi.npz"
+size = 3596
+sha256 = "72e4cbad87c19442cd7d232bed4b054c73dd1968dfc6fd301abf9c24d6b67f1a"
+
+[[model.files]]
+path = "voices/219_bollywood_drama_hi.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/219_bollywood_drama_hi.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/219_bollywood_drama_hi.npz"
+size = 3596
+sha256 = "a1816e9e98831daba7613e2e17f651774f477ff0a28a1a3742ae617af6e64b80"
+
+[[model.files]]
+path = "voices/21_warm_grandfather_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/21_warm_grandfather_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/21_warm_grandfather_male.npz"
+size = 3596
+sha256 = "e9392a3ccb2e0b2c1c60abaa52bf95dc275724b5c8d6b579568be4f8ebee4439"
+
+[[model.files]]
+path = "voices/220_yoga_teacher_hi.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/220_yoga_teacher_hi.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/220_yoga_teacher_hi.npz"
+size = 3596
+sha256 = "9b4f6a28b2de820938ab651569d63a55a114d464e22d764b9c685f9b6959aca5"
+
+[[model.files]]
+path = "voices/221_college_friends_hi.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/221_college_friends_hi.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/221_college_friends_hi.npz"
+size = 3596
+sha256 = "090581fc5f458b2dce3d8420918e7f62ffa133652558f4c928e3055cf8903924"
+
+[[model.files]]
+path = "voices/222_fisherman_tr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/222_fisherman_tr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/222_fisherman_tr.npz"
+size = 3596
+sha256 = "68386cd3dffb174c8224d3745ea43536ce6b68d5c0865850d1c66233a16eeeee"
+
+[[model.files]]
+path = "voices/224_news_anchor_tr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/224_news_anchor_tr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/224_news_anchor_tr.npz"
+size = 3596
+sha256 = "5116bd9452fe831eab329d564c608a36ede148e4c1134f1a8d3b088125faed67"
+
+[[model.files]]
+path = "voices/225_grandma_cooking_tr.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/225_grandma_cooking_tr.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/225_grandma_cooking_tr.npz"
+size = 3596
+sha256 = "f1d53b324506e7cc6d77cad6af3e63b13cf75acbb15ec0b29e6df5804d24f4f2"
+
+[[model.files]]
+path = "voices/229_weather_presenter_nl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/229_weather_presenter_nl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/229_weather_presenter_nl.npz"
+size = 3596
+sha256 = "e22b535c1e12dd999bea191793d981c6ba1668695922276d698a1171ba4d2ffa"
+
+[[model.files]]
+path = "voices/22_elderly_grandmother_soft_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/22_elderly_grandmother_soft_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/22_elderly_grandmother_soft_female.npz"
+size = 3596
+sha256 = "8e492a34d2d1329d524e3255929049eaeb62ba9d2605ce9e6147e004c8044dcc"
+
+[[model.files]]
+path = "voices/230_grandpa_story_nl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/230_grandpa_story_nl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/230_grandpa_story_nl.npz"
+size = 3596
+sha256 = "2c4750c2ba092ce6ae765868839e6e9d54acbdfd4ae9954773c8a443f3329902"
+
+[[model.files]]
+path = "voices/233_baker_nl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/233_baker_nl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/233_baker_nl.npz"
+size = 3596
+sha256 = "db6ac18b4689b46c948f5a8769ca19fc2c4fbd453324c03a17a0df90fe0e4925"
+
+[[model.files]]
+path = "voices/234_babcia_pierogi_pl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/234_babcia_pierogi_pl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/234_babcia_pierogi_pl.npz"
+size = 3596
+sha256 = "2cd839f5c3209df4a6a9023aedcacded305bbe8e24e3f3cb89571599782934ce"
+
+[[model.files]]
+path = "voices/235_news_anchor_pl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/235_news_anchor_pl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/235_news_anchor_pl.npz"
+size = 3596
+sha256 = "993a2bdd7086c627d2b67993581c7c502d4b3b72e98017e0e88592404fa476ab"
+
+[[model.files]]
+path = "voices/236_mountain_guide_pl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/236_mountain_guide_pl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/236_mountain_guide_pl.npz"
+size = 3596
+sha256 = "b4e6240339f491f0b77d705843fee3a7c6f9d4b2749edf99758b7dd8e8aff9f1"
+
+[[model.files]]
+path = "voices/239_poetry_student_pl.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/239_poetry_student_pl.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/239_poetry_student_pl.npz"
+size = 3596
+sha256 = "1d101aa6b4a9cd17f53b378d40a599ff7659559c877fd9689d98bc5e9821f6be"
+
+[[model.files]]
+path = "voices/241_tour_guide_id.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/241_tour_guide_id.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/241_tour_guide_id.npz"
+size = 3596
+sha256 = "90e3c3e1ad7394e599fa5449b2a8c0d5dd80555d4d95ef8555800c0a29ac7f84"
+
+[[model.files]]
+path = "voices/242_news_anchor_id.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/242_news_anchor_id.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/242_news_anchor_id.npz"
+size = 3596
+sha256 = "9abbe26359c06e9590bd1e62f16ea322307cbb7f974fd63791f9cd050ed9af45"
+
+[[model.files]]
+path = "voices/24_gentle_librarian_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/24_gentle_librarian_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/24_gentle_librarian_male.npz"
+size = 3596
+sha256 = "1a14d4925350564b594190adb4611127a10f5a7194f4bd63cd0b659c9571494d"
+
+[[model.files]]
+path = "voices/29_soothing_nurse_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/29_soothing_nurse_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/29_soothing_nurse_female.npz"
+size = 3596
+sha256 = "a929b252a2ee515bf86c1902bedf82cc497f3daf4d23359c257157d320a00f0f"
+
+[[model.files]]
+path = "voices/42_distinguished_elderly_diplomat_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/42_distinguished_elderly_diplomat_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/42_distinguished_elderly_diplomat_male.npz"
+size = 3596
+sha256 = "8ec517dc22c04a2281fd08f03b7e5883bd69ef2d9513f8875470e4fd77c0c786"
+
+[[model.files]]
+path = "voices/43_hushed_museum_guide_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/43_hushed_museum_guide_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/43_hushed_museum_guide_female.npz"
+size = 3596
+sha256 = "9e7bc2dea4cc2995c6422b57f4a5dcbf3a94f222598ebcb33c7c4d2300361009"
+
+[[model.files]]
+path = "voices/46_grizzled_war_veteran_gravelly_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/46_grizzled_war_veteran_gravelly_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/46_grizzled_war_veteran_gravelly_male.npz"
+size = 3596
+sha256 = "6ed50bea1b19b13a9ee6ec638d7c294f51cdb4bb7c9135c00c409e9b071e4fd0"
+
+[[model.files]]
+path = "voices/48_gentle_yoga_instructor_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/48_gentle_yoga_instructor_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/48_gentle_yoga_instructor_female.npz"
+size = 3596
+sha256 = "ed0d5ea2473addece1e26458985e3a028c29eb4332f7c9bcf6eae4082e531262"
+
+[[model.files]]
+path = "voices/54_dreamy_poet_soft_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/54_dreamy_poet_soft_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/54_dreamy_poet_soft_male.npz"
+size = 3596
+sha256 = "fbc8ec0653f35dd3df3f0d795dfa5616fb234e56f1ae93d020340a956eaf983b"
+
+[[model.files]]
+path = "voices/55_somber_historian_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/55_somber_historian_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/55_somber_historian_female.npz"
+size = 3596
+sha256 = "69e546eceb6add67418b948e381dc36d4054be99d7fd651b7c1f988e6b428690"
+
+[[model.files]]
+path = "voices/63_rumbling_blues_musician_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/63_rumbling_blues_musician_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/63_rumbling_blues_musician_male.npz"
+size = 3596
+sha256 = "bb149fe55bc2d6df4d49048f330d6d11b78c5d12e26b16294c89efcdd5d32e36"
+
+[[model.files]]
+path = "voices/73_hushed_museum_guide_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/73_hushed_museum_guide_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/73_hushed_museum_guide_male.npz"
+size = 3596
+sha256 = "9f407ed77f0908ff86384ca23d524353a6c8f7587cbeeb6d340415c59a80572a"
+
+[[model.files]]
+path = "voices/76_weathered_radio_journalist_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/76_weathered_radio_journalist_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/76_weathered_radio_journalist_female.npz"
+size = 3596
+sha256 = "d67671fe7df438716d010f3be5a05eb15c8ec16de6ad477b981cc3fb6d7814a5"
+
+[[model.files]]
+path = "voices/79_hushed_conspirator_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/79_hushed_conspirator_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/79_hushed_conspirator_female.npz"
+size = 3596
+sha256 = "4c32b6ce2ee89d7d93d04ed26585aa5817442475e692c7147b913bd5d95ecdc0"
+
+[[model.files]]
+path = "voices/80_regal_narrator_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/80_regal_narrator_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/80_regal_narrator_female.npz"
+size = 3596
+sha256 = "155bc7fd3dc76db618075b7e35bd6d1a6d019d68d384ad2b73b2c34143099ae8"
+
+[[model.files]]
+path = "voices/ar_arabic.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/ar_arabic.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/ar_arabic.npz"
+size = 3596
+sha256 = "fc5a44c283f1dd63ffbc18118fc90b027789dadc478dfdc18950d07d1679de2e"
+
+[[model.files]]
+path = "voices/controlled_fury_older_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/controlled_fury_older_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/controlled_fury_older_male.npz"
+size = 3596
+sha256 = "d50f3f98696c3c21a919ab38408b6d468620d89bf2e13b467dac1cf4bd59b3ca"
+
+[[model.files]]
+path = "voices/controlled_fury_young_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/controlled_fury_young_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/controlled_fury_young_female.npz"
+size = 3596
+sha256 = "418fec8cf41104c8448cb3cfd81ad79afddfbfced5620acb1120fc1f10824f26"
+
+[[model.files]]
+path = "voices/de_german.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/de_german.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/de_german.npz"
+size = 3596
+sha256 = "b2b05b8e755c945fb0eff5dec5d06dfc9fb2682e9faad9bd33e04634f9ab37d4"
+
+[[model.files]]
+path = "voices/es_spanish.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/es_spanish.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/es_spanish.npz"
+size = 3596
+sha256 = "08a25005490964a370f5c97b9fee6146f0ef985f2ebd7b5b08616dce9ce08e0b"
+
+[[model.files]]
+path = "voices/exhausted_mechanic_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/exhausted_mechanic_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/exhausted_mechanic_male.npz"
+size = 3596
+sha256 = "226b4909a4c4af843f52d9459e56a77ac751439c82e6b1515254eb56452fa401"
+
+[[model.files]]
+path = "voices/fr_french.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/fr_french.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/fr_french.npz"
+size = 3596
+sha256 = "fa959f45986afb783a47a6fff50225e19dc6e12083c6e6abcda45c07363e4e2f"
+
+[[model.files]]
+path = "voices/grieving_young_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/grieving_young_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/grieving_young_male.npz"
+size = 3596
+sha256 = "6b9f22cfad98065da758f27664e21a155e0d3c5a3ceabba07ca63fd13df592bf"
+
+[[model.files]]
+path = "voices/hi_hindi.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/hi_hindi.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/hi_hindi.npz"
+size = 3596
+sha256 = "e3502d046a83c2cbc92030164c0ceb88e62ccdb05cd2306087a24520cfdd517a"
+
+[[model.files]]
+path = "voices/hushed_young_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/hushed_young_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/hushed_young_female.npz"
+size = 3596
+sha256 = "3845397b49fd80530667cad7700b5707da93d4fb177885fdfc5fbe26a5d50cf8"
+
+[[model.files]]
+path = "voices/it_italian.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/it_italian.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/it_italian.npz"
+size = 3596
+sha256 = "86900c89eb5ba64ececa089f392e2fe2dd533150e126d54a0e4dfefffc9cbe87"
+
+[[model.files]]
+path = "voices/joyful_irish_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/joyful_irish_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/joyful_irish_female.npz"
+size = 3596
+sha256 = "f74e652200aed14f7c94378ac2b12804d5d2f25e9db09ec021f2a6a9644962c0"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_2_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_2_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_2_female.npz"
+size = 3596
+sha256 = "aa9db4baf49fe0a159724f79d112d78b95047db3d797b6ba4d17c68119003eec"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_2_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_2_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_2_male.npz"
+size = 3596
+sha256 = "8e7df50efef79cc9679fdd59c8094a9932ecf53ceef077b632836445b9adbf52"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_3_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_3_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_3_female.npz"
+size = 3596
+sha256 = "1644d038c5de111ad0d1098f91918eb88064998f25c5674903cfcb660580a62c"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_3_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_3_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_3_male.npz"
+size = 3596
+sha256 = "ecb8089534b84bbed17cdb888dfeac879f354a6ad8a6041b9528c8f915345570"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_4_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_4_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_4_female.npz"
+size = 3596
+sha256 = "5cfaa87ec6a0059e461e83c61e0ba88636afb4eb17160cf9fb0d5ed19efbfc10"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_4_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_4_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_4_male.npz"
+size = 3596
+sha256 = "d77cc1848293a8aae0057a156aa39c034b62876b7cc619c36162891eba2e26ac"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_5_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_5_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_5_female.npz"
+size = 3596
+sha256 = "10fe2937b11a37cfaeb36fa6c7884a737dbe50b42c3bfd9907ba62135ca8165c"
+
+[[model.files]]
+path = "voices/kitten_v08_voice_5_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/kitten_v08_voice_5_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/kitten_v08_voice_5_male.npz"
+size = 3596
+sha256 = "1d48cb37eef54048e04531f021e1ce562c88dc59d7ad9a0ce31824c0b570ca16"
+
+[[model.files]]
+path = "voices/playful_professional_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/playful_professional_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/playful_professional_female.npz"
+size = 3596
+sha256 = "007cd13c7164ee816f09f20802700494b103cdbfe59df6f7ea5eac9cb2e40505"
+
+[[model.files]]
+path = "voices/playful_smooth_young_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/playful_smooth_young_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/playful_smooth_young_male.npz"
+size = 3596
+sha256 = "c380f944a6407a7c92e78181e0779e19c14e1c3083b0731de5df01ab9b539239"
+
+[[model.files]]
+path = "voices/pt_portuguese.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/pt_portuguese.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/pt_portuguese.npz"
+size = 3596
+sha256 = "eacf9c72238e63eb9f64c5dcde465de8fc16a605a6df069ba3b3e10c428338ec"
+
+[[model.files]]
+path = "voices/ru_russian.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/ru_russian.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/ru_russian.npz"
+size = 3596
+sha256 = "1303a75952015e0accfca8c6f76233610cdcd0d1943244662dfe6b77878cef2d"
+
+[[model.files]]
+path = "voices/southern_elderly_female.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/southern_elderly_female.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/southern_elderly_female.npz"
+size = 3596
+sha256 = "dde8bd24fd1c15d85e66fc026df7ba6fe1087fdbb58c06b7793059405342f981"
+
+[[model.files]]
+path = "voices/tender_older_male.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/tender_older_male.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/tender_older_male.npz"
+size = 3596
+sha256 = "7ada88acc7928108f9365972eccd9f9a60235e3b88f0ace3597e370ef27c1ec4"
+
+[[model.files]]
+path = "voices/zh_chinese.npz"
+dest = "KittenTTS2/models/kitten-tts-2/voices/zh_chinese.npz"
+url = "https://huggingface.co/KittenML/kitten-tts-2/resolve/c93cb7c271baa51d9ae8204d5277988906f235a2/voices/zh_chinese.npz"
+size = 3596
+sha256 = "4a12244d60989f16f01e2373b7954655a4750edc145acb8c3672a8926039d3da"
+
+[[model]]
+id = "maya2"
+family = "maya2"
+variant = "default"
+display = "Maya 2 Native"
+description = "Multilingual Indic speech synthesis with per-speaker built-in voices."
+category = "tts"
+status = "installable"
+source = "https://huggingface.co/maya-research/maya2-native"
+source_kind = "huggingface"
+revision = "87a83efdd6551e038246b6b37836a6264713eec3"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/maya-research/maya2-native"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["script-dub", "voice-studio"]
+capabilities = ["tts", "voice_clone"]
+languages = ["as", "bn", "en", "gu", "hi", "kn", "ml", "mr", "or", "pa", "ta", "te"]
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 9200
+download_bytes = 5494683898
+installed_bytes = 5494683898
+staging_bytes = 5494683898
+runtime = { kind = "import-only", name = "maya2", reason = "The maya3 provider package is not published on PyPI; install or import its environment." }
+config = { "paths.maya2_root" = "{models}/Maya2Native", "paths.maya2_python" = "{data}/runtimes/maya2/Scripts/python.exe", "paths.maya2_hf_home" = "{models}/Maya2Native/hf-cache", "paths.maya2_model_id" = "{models}/Maya2Native/model" }
+recognize = ["Maya2Native/model/model-00001-of-00002.safetensors", "Maya2Native/model/config.json"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "config.json"
+dest = "Maya2Native/model/config.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/config.json"
+size = 331
+sha256 = "3d87f7e5f7685c583cd443ea0437048927481fe5d12fb87b6b228673bd71547b"
+
+[[model.files]]
+path = "maya3_config.json"
+dest = "Maya2Native/model/maya3_config.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/maya3_config.json"
+size = 1333
+sha256 = "aef4ccad45b0caa6c7cb369736075ce136185e1876e15a1d77ac289eb7365601"
+
+[[model.files]]
+path = "backbone/config.json"
+dest = "Maya2Native/model/backbone/config.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/backbone/config.json"
+size = 1418
+sha256 = "104821897c76516d4a98b9849481fc50d474615fe9d14bd0a99626fb5e694633"
+
+[[model.files]]
+path = "backbone/generation_config.json"
+dest = "Maya2Native/model/backbone/generation_config.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/backbone/generation_config.json"
+size = 165
+sha256 = "6174fe0d3a484e4f840d038b58d65c6b5808f55c5615ffe24721ec10f0e2e215"
+
+[[model.files]]
+path = "backbone/tokenizer.json"
+dest = "Maya2Native/model/backbone/tokenizer.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/backbone/tokenizer.json"
+size = 16103051
+sha256 = "26c51f9b772f9084ed6bdeabc44b7c15397c12966bfa3e1c09b025e82f4fdbaf"
+
+[[model.files]]
+path = "backbone/tokenizer_config.json"
+dest = "Maya2Native/model/backbone/tokenizer_config.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/backbone/tokenizer_config.json"
+size = 159
+sha256 = "b531fa1efcc8785538d9f20d40a4510b58632a35df594af1a7c96c5fe2606a3a"
+
+[[model.files]]
+path = "model-00001-of-00002.safetensors"
+dest = "Maya2Native/model/model-00001-of-00002.safetensors"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/model-00001-of-00002.safetensors"
+size = 5000017272
+sha256 = "a6f3488abb925ec758a3e6908ffa105f4b2db93662e1471be6819111196c7f8c"
+
+[[model.files]]
+path = "model-00002-of-00002.safetensors"
+dest = "Maya2Native/model/model-00002-of-00002.safetensors"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/model-00002-of-00002.safetensors"
+size = 4862496
+sha256 = "5e3bfab00767a3035a93f527c6021e7ab01988d63ddf137ccbf1edb13e4d75d2"
+
+[[model.files]]
+path = "model.safetensors.index.json"
+dest = "Maya2Native/model/model.safetensors.index.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/model.safetensors.index.json"
+size = 56957
+sha256 = "cf4d4ba9d5a19552bb88592d268992b7d31ddbc922c96324954292b993acb85a"
+
+[[model.files]]
+path = "voices/voices.json"
+dest = "Maya2Native/model/voices/voices.json"
+url = "https://huggingface.co/maya-research/maya2-native/resolve/87a83efdd6551e038246b6b37836a6264713eec3/voices/voices.json"
+size = 6013
+sha256 = "cf6a751c7a80076f872f16636860ff2756e8cad42face77256c78b3ade5316ac"
+
+[[model.files]]
+path = "config.json"
+dest = "Maya2Native/hf-cache/hub/models--kyutai--mimi/snapshots/89091b3e466eb6a9d11e537bf26b144f194978f7/config.json"
+url = "https://huggingface.co/kyutai/mimi/resolve/89091b3e466eb6a9d11e537bf26b144f194978f7/config.json"
+size = 1117
+sha256 = "aca6f44b04f7bc2e7466b71597d2d51e463ed1cf3cd7025d8848595580546c36"
+
+[[model.files]]
+path = "preprocessor_config.json"
+dest = "Maya2Native/hf-cache/hub/models--kyutai--mimi/snapshots/89091b3e466eb6a9d11e537bf26b144f194978f7/preprocessor_config.json"
+url = "https://huggingface.co/kyutai/mimi/resolve/89091b3e466eb6a9d11e537bf26b144f194978f7/preprocessor_config.json"
+size = 234
+sha256 = "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+
+[[model.files]]
+path = "model.safetensors"
+dest = "Maya2Native/hf-cache/hub/models--kyutai--mimi/snapshots/89091b3e466eb6a9d11e537bf26b144f194978f7/model.safetensors"
+url = "https://huggingface.co/kyutai/mimi/resolve/89091b3e466eb6a9d11e537bf26b144f194978f7/model.safetensors"
+size = 384649828
+sha256 = "bac7e85083dcded655d24eaadde7e6eea34c0da1b35fa2d284e641bd2b942a5e"
+
+[[model.files]]
+path = "config.json"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/config.json"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/config.json"
+size = 51
+sha256 = "15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664"
+
+[[model.files]]
+path = "hyperparams.yaml"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/hyperparams.yaml"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/hyperparams.yaml"
+size = 1919
+sha256 = "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+
+[[model.files]]
+path = "label_encoder.txt"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt"
+size = 128619
+sha256 = "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9"
+
+[[model.files]]
+path = "mean_var_norm_emb.ckpt"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt"
+size = 1921
+sha256 = "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+
+[[model.files]]
+path = "embedding_model.ckpt"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt"
+size = 83316686
+sha256 = "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+
+[[model.files]]
+path = "classifier.ckpt"
+dest = "Maya2Native/hf-cache/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt"
+url = "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt"
+size = 5534328
+sha256 = "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535"
+
+[[model]]
+id = "sensevoice"
+family = "sensevoice"
+variant = "small"
+display = "SenseVoiceSmall"
+description = "Fast multilingual transcription with FSMN voice activity detection."
+category = "asr"
+status = "installable"
+source = "https://modelscope.cn/models/iic/SenseVoiceSmall"
+source_kind = "modelscope"
+revision = "master"
+license = "SenseVoice upstream licence (review model card)"
+license_url = "https://modelscope.cn/models/iic/SenseVoiceSmall"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["prepare", "transcription-studio"]
+capabilities = ["transcription", "transcription.single"]
+languages = ["auto", "zh", "en", "yue", "ja", "ko"]
+adapter = "asr_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 2500
+download_bytes = 938765214
+installed_bytes = 938765214
+staging_bytes = 938765214
+runtime = { kind = "venv", name = "sensevoice", packages = ["funasr==1.4.29", "modelscope", "torch==2.8.0", "torchaudio==2.8.0", "numpy>=1.26,<2", "soundfile>=0.12"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "asr.sensevoice.model" = "{models}/ASR/models/iic/SenseVoiceSmall", "asr.sensevoice.vad_model" = "{models}/ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch" }
+recognize = ["ASR/models/iic/SenseVoiceSmall/model.pt", "ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/model.pt"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "model.pt"
+dest = "ASR/models/iic/SenseVoiceSmall/model.pt"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/model.pt"
+size = 936291369
+sha256 = "833ca2dcfdf8ec91bd4f31cfac36d6124e0c459074d5e909aec9cabe6204a3ea"
+
+[[model.files]]
+path = "am.mvn"
+dest = "ASR/models/iic/SenseVoiceSmall/am.mvn"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/am.mvn"
+size = 11203
+sha256 = "29b3c740a2c0cfc6b308126d31d7f265fa2be74f3bb095cd2f143ea970896ae5"
+
+[[model.files]]
+path = "chn_jpn_yue_eng_ko_spectok.bpe.model"
+dest = "ASR/models/iic/SenseVoiceSmall/chn_jpn_yue_eng_ko_spectok.bpe.model"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/chn_jpn_yue_eng_ko_spectok.bpe.model"
+size = 377341
+sha256 = "aa87f86064c3730d799ddf7af3c04659151102cba548bce325cf06ba4da4e6a8"
+
+[[model.files]]
+path = "config.yaml"
+dest = "ASR/models/iic/SenseVoiceSmall/config.yaml"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/config.yaml"
+size = 1855
+sha256 = "f71e239ba36705564b5bf2d2ffd07eece07b8e3f2bbf6d2c99d8df856339ac19"
+
+[[model.files]]
+path = "configuration.json"
+dest = "ASR/models/iic/SenseVoiceSmall/configuration.json"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/configuration.json"
+size = 396
+sha256 = "02810a7f8e9e8aee10370a265f7e799728ce25b4c00cdbf4602b303ee395a38e"
+
+[[model.files]]
+path = "tokens.json"
+dest = "ASR/models/iic/SenseVoiceSmall/tokens.json"
+url = "https://modelscope.cn/models/iic/SenseVoiceSmall/resolve/master/tokens.json"
+size = 352064
+sha256 = "a2594fc1474e78973149cba8cd1f603ebed8c39c7decb470631f66e70ce58e97"
+
+[[model.files]]
+path = "model.pt"
+dest = "ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/model.pt"
+url = "https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/resolve/master/model.pt"
+size = 1721366
+sha256 = "b3be75be477f0780277f3bae0fe489f48718f585f3a6e45d7dd1fbb1a4255fc5"
+
+[[model.files]]
+path = "am.mvn"
+dest = "ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/am.mvn"
+url = "https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/resolve/master/am.mvn"
+size = 8040
+sha256 = "6820fef9687708c4fc3fab2530179c8fcea6262daa25514380056cd8f6eb1754"
+
+[[model.files]]
+path = "config.yaml"
+dest = "ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/config.yaml"
+url = "https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/resolve/master/config.yaml"
+size = 1215
+sha256 = "486861ca26ddb79081663b6179cb204c6bfae71c52f04aafc48a9e9d8dde1e93"
+
+[[model.files]]
+path = "configuration.json"
+dest = "ASR/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/configuration.json"
+url = "https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch/resolve/master/configuration.json"
+size = 365
+sha256 = "7bce8867e37d55c3dd8f672695ced18077a2be199ea529a5d432d5350fc0acba"
+
+[[model]]
+id = "moss"
+family = "moss"
+variant = "transcribe-diarize"
+display = "MOSS Transcribe Diarize"
+description = "Multi-speaker transcription with speaker diarization."
+category = "asr"
+status = "installable"
+source = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+source_kind = "huggingface"
+revision = "10304d926740cf5a5cee05a268086e3265197910"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["prepare", "transcription-studio"]
+capabilities = ["transcription", "transcription.multi", "diarization"]
+languages = ["auto", "hi", "en", "zh", "fr", "de", "it", "pt", "es", "ja", "ko", "ru", "th", "vi", "tl", "ur", "tr"]
+adapter = "asr_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+download_bytes = 1833089258
+installed_bytes = 1833089258
+staging_bytes = 1833089258
+runtime = { kind = "venv", name = "moss", lock_note = "Transformers >=5.6 is required upstream; pin the resolved versions after a clean environment test.", packages = ["moss-transcribe-diarize @ https://github.com/OpenMOSS/MOSS-Transcribe-Diarize/archive/cb765f2b0fe6f7a298aa2002e2281ae693d1f3c3.tar.gz#sha256=cea3a15459188b2844135ae565a83523f88f32bf8222392b270d97cd77754437", "torch>=2.8", "torchaudio>=2.8"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "asr.moss.model_dir" = "{models}/MOSS-Transcribe-Diarize/model", "asr.moss.python" = "{data}/runtimes/moss/Scripts/python.exe" }
+recognize = ["MOSS-Transcribe-Diarize/model/model-00000-of-00001.safetensors", "MOSS-Transcribe-Diarize/model/config.json"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "model-00000-of-00001.safetensors"
+dest = "MOSS-Transcribe-Diarize/model/model-00000-of-00001.safetensors"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/model-00000-of-00001.safetensors"
+size = 1817113576
+sha256 = "9a0ceb4ab7330357db3ff583dba8d83625d5b733b00e1d55d6970e11b07026c4"
+
+[[model.files]]
+path = "model.safetensors.index.json"
+dest = "MOSS-Transcribe-Diarize/model/model.safetensors.index.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/model.safetensors.index.json"
+size = 65401
+sha256 = "0345ac5d8f360abe4e9adadb5fecd38e7730052b75f64bb58182818b1544cc36"
+
+[[model.files]]
+path = "config.json"
+dest = "MOSS-Transcribe-Diarize/model/config.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/config.json"
+size = 2335
+sha256 = "2b2b7a6e61334152bdd7ecf8a4da3073b4940a097e193d1d2b22093e77535234"
+
+[[model.files]]
+path = "generation_config.json"
+dest = "MOSS-Transcribe-Diarize/model/generation_config.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/generation_config.json"
+size = 107
+sha256 = "e53a4b3ce4f944230cf1ca8fed0c42f4ff0d8c1443eaf98b5315d987334dd9e4"
+
+[[model.files]]
+path = "preprocessor_config.json"
+dest = "MOSS-Transcribe-Diarize/model/preprocessor_config.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/preprocessor_config.json"
+size = 315
+sha256 = "ba2e601484abc80f4cded977f9a4fd4a53175b7d35c2f2511f0cfc3a32ad2499"
+
+[[model.files]]
+path = "processor_config.json"
+dest = "MOSS-Transcribe-Diarize/model/processor_config.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/processor_config.json"
+size = 292
+sha256 = "a978c2dd54a65b576c3dae4b654fe9bcbac1184c6db2df0afb2c90fcdc872ae7"
+
+[[model.files]]
+path = "special_tokens_map.json"
+dest = "MOSS-Transcribe-Diarize/model/special_tokens_map.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/special_tokens_map.json"
+size = 613
+sha256 = "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+
+[[model.files]]
+path = "added_tokens.json"
+dest = "MOSS-Transcribe-Diarize/model/added_tokens.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/added_tokens.json"
+size = 707
+sha256 = "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+
+[[model.files]]
+path = "vocab.json"
+dest = "MOSS-Transcribe-Diarize/model/vocab.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/vocab.json"
+size = 2776833
+sha256 = "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+
+[[model.files]]
+path = "merges.txt"
+dest = "MOSS-Transcribe-Diarize/model/merges.txt"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/merges.txt"
+size = 1671853
+sha256 = "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+
+[[model.files]]
+path = "tokenizer.json"
+dest = "MOSS-Transcribe-Diarize/model/tokenizer.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/tokenizer.json"
+size = 11423222
+sha256 = "bcf03774334462d6e34b5005cb11120a62275f146ee2953e68731ecdbce84fbb"
+
+[[model.files]]
+path = "tokenizer_config.json"
+dest = "MOSS-Transcribe-Diarize/model/tokenizer_config.json"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/tokenizer_config.json"
+size = 503
+sha256 = "61d04c96104177240688396655ae3f7cf38ce2ea036db867a1d2b6883e27c3d5"
+
+[[model.files]]
+path = "chat_template.jinja"
+dest = "MOSS-Transcribe-Diarize/model/chat_template.jinja"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/chat_template.jinja"
+size = 4762
+sha256 = "8641466a16b184ebaf7c4903391e607cfd532ab937e81a64120628ab79d827f4"
+
+[[model.files]]
+path = "configuration_moss_transcribe_diarize.py"
+dest = "MOSS-Transcribe-Diarize/model/configuration_moss_transcribe_diarize.py"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/configuration_moss_transcribe_diarize.py"
+size = 2663
+sha256 = "b4d12b0f4609af69b61c2fe3aa5fbaf476af22278369e4540745bc47d1d37892"
+
+[[model.files]]
+path = "modeling_moss_transcribe_diarize.py"
+dest = "MOSS-Transcribe-Diarize/model/modeling_moss_transcribe_diarize.py"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/modeling_moss_transcribe_diarize.py"
+size = 15101
+sha256 = "a01da90fe1f7cb88942b8c56f443e7b4ecd307ed4b4c356ac08d7503dd7422c1"
+
+[[model.files]]
+path = "processing_moss_transcribe_diarize.py"
+dest = "MOSS-Transcribe-Diarize/model/processing_moss_transcribe_diarize.py"
+url = "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/resolve/10304d926740cf5a5cee05a268086e3265197910/processing_moss_transcribe_diarize.py"
+size = 10975
+sha256 = "6f228d22d9379e2f6a6830b18ce7336b22da8267547e96e65545d871d7f48766"
+
+[[model]]
+id = "whisperx_align_zh"
+family = "whisperx"
+variant = "zh"
+display = "WhisperX alignment (Chinese)"
+description = "Word-level forced alignment for Chinese transcripts."
+category = "alignment"
+status = "installable"
+source = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn"
+source_kind = "huggingface"
+revision = "99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["prepare"]
+capabilities = ["alignment"]
+languages = ["zh"]
+adapter = "asr_engines"
+required_device = "cuda"
+supported_devices = ["cuda", "cpu"]
+download_bytes = 1276342318
+installed_bytes = 1276342318
+staging_bytes = 1276342318
+runtime = { kind = "venv", name = "whisperx", packages = ["whisperx==3.8.6", "torch==2.8.0", "torchaudio==2.8.0"], extra_index = ["https://download.pytorch.org/whl/cu128"] }
+config = { "paths.whisperx_python" = "{data}/runtimes/whisperx/Scripts/python.exe", "paths.whisperx_model_dir" = "{models}/WhisperX/models/wav2vec2-chinese-zh-cn" }
+recognize = ["WhisperX/models/wav2vec2-chinese-zh-cn/pytorch_model.bin", "WhisperX/models/wav2vec2-chinese-zh-cn/config.json"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "config.json"
+dest = "WhisperX/models/wav2vec2-chinese-zh-cn/config.json"
+url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn/resolve/99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd/config.json"
+size = 1567
+sha256 = "9af98614e322a5300c75605227d93c98af0c8f78754aba1dfc279166688afddd"
+
+[[model.files]]
+path = "preprocessor_config.json"
+dest = "WhisperX/models/wav2vec2-chinese-zh-cn/preprocessor_config.json"
+url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn/resolve/99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd/preprocessor_config.json"
+size = 158
+sha256 = "c403ce09975b90dff0dd8302c42d422e9de1f166cd7772df23490069893cb0cf"
+
+[[model.files]]
+path = "special_tokens_map.json"
+dest = "WhisperX/models/wav2vec2-chinese-zh-cn/special_tokens_map.json"
+url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn/resolve/99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd/special_tokens_map.json"
+size = 85
+sha256 = "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+
+[[model.files]]
+path = "vocab.json"
+dest = "WhisperX/models/wav2vec2-chinese-zh-cn/vocab.json"
+url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn/resolve/99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd/vocab.json"
+size = 44357
+sha256 = "33fea3444869c2cd2433f59da079b04ce91515f946d21fe1b0ff3825398bcec7"
+
+[[model.files]]
+path = "pytorch_model.bin"
+dest = "WhisperX/models/wav2vec2-chinese-zh-cn/pytorch_model.bin"
+url = "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn/resolve/99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd/pytorch_model.bin"
+size = 1276296151
+sha256 = "de031fd4b29e0c0667e5346450fadfe1326c89936b888b59c4ede608db763ee4"
+
+[[model]]
+id = "lfm3_omni"
+family = "lfm3"
+variant = "q8_0"
+display = "LFM3-Omni 2B (Q8_0)"
+description = "Video understanding for AI Visual and AI Explanation."
+category = "vision"
+status = "installable"
+source = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF"
+source_kind = "huggingface"
+revision = "d508b88f08a5b4286f2d2805a6a8d69a0ff44c72"
+license = "LiquidAI LFM3 licence (review upstream LICENSE)"
+license_url = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF"
+license_acceptance = true
+gated = false
+vram_verified = false
+workspaces = ["ai-visual"]
+capabilities = ["video_understanding"]
+languages = ["en", "zh"]
+adapter = "vision_http"
+required_device = "cuda"
+supported_devices = ["cuda"]
+download_bytes = 2353083296
+installed_bytes = 2353083296
+staging_bytes = 2353083296
+runtime = { kind = "import-only", name = "lfm3-server", reason = "A compatible llama.cpp server is required; install or import it separately." }
+config = { "vision.lfm3_models" = "{models}/LFM3-Omni-2B-GGUF" }
+recognize = ["LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q8_0.gguf", "LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "LFM3-Omni-2B-Q8_0.gguf"
+dest = "LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q8_0.gguf"
+url = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q8_0.gguf"
+size = 1846240768
+sha256 = "59118f661eaacb93d204723d76355b53347f0940b508c11412f6290fd49158d4"
+
+[[model.files]]
+path = "mmproj-LFM3-Omni-2B-Q8_0.gguf"
+dest = "LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf"
+url = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/mmproj-LFM3-Omni-2B-Q8_0.gguf"
+size = 506842528
+sha256 = "8a25f9d1931244429de404fccacfb7fb933970a36aa5688d2f5069f29c6b27b1"
+
+[[model]]
+id = "wemm_video_2b"
+family = "wemm"
+variant = "q4_k_m"
+display = "WeMM Video 2B (Q4_K_M)"
+description = "Native CUDA video understanding for AI Visual and AI Explanation."
+category = "vision"
+status = "installable"
+source = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF"
+source_kind = "huggingface"
+revision = "0f56c419206d9ac9a360730e32986821784fe0e7"
+license = "Apache-2.0"
+license_url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF"
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = ["ai-visual"]
+capabilities = ["video_understanding"]
+languages = ["en", "zh"]
+adapter = "vision_native"
+required_device = "cuda"
+supported_devices = ["cuda"]
+download_bytes = 5342639728
+installed_bytes = 5342639728
+staging_bytes = 5342639728
+runtime = { kind = "import-only", name = "wemm-runtime", reason = "The native WeMM CUDA runtime bundle must be installed or imported separately." }
+config = { "vision.wemm_models" = "{models}/WeMM-Video-2B-GGUF" }
+recognize = ["WeMM-Video-2B-GGUF/language.gguf", "WeMM-Video-2B-GGUF/mmproj.gguf", "WeMM-Video-2B-GGUF/audio.gguf"]
+health = { kind = "files" }
+lifecycle = ["install", "verify", "test", "repair", "uninstall"]
+
+[[model.files]]
+path = "language.gguf"
+dest = "WeMM-Video-2B-GGUF/language.gguf"
+url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF/resolve/0f56c419206d9ac9a360730e32986821784fe0e7/language.gguf"
+size = 2512305792
+sha256 = "13dd7d543d2192c3acbcac902805a30ec853e1548705eb11f0e12e04e053f179"
+
+[[model.files]]
+path = "mmproj.gguf"
+dest = "WeMM-Video-2B-GGUF/mmproj.gguf"
+url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF/resolve/0f56c419206d9ac9a360730e32986821784fe0e7/mmproj.gguf"
+size = 668226688
+sha256 = "817c7d64075056b30b00deb5fa2cabf674b4aec39d62c144faeb3a0e99ced481"
+
+[[model.files]]
+path = "audio.gguf"
+dest = "WeMM-Video-2B-GGUF/audio.gguf"
+url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF/resolve/0f56c419206d9ac9a360730e32986821784fe0e7/audio.gguf"
+size = 2142112608
+sha256 = "dabe6de5222c4dbd0d3fb232ee67ebe5f068fd37edd434cbbda93a75b6aa9140"
+
+[[model.files]]
+path = "config.json"
+dest = "WeMM-Video-2B-GGUF/config.json"
+url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF/resolve/0f56c419206d9ac9a360730e32986821784fe0e7/config.json"
+size = 5297
+sha256 = "ffdb6cd49251e49f27adf229acae2cf474053b59f629cd516d6825d324366e7b"
+
+[[model.files]]
+path = "tokenizer.json"
+dest = "WeMM-Video-2B-GGUF/tokenizer.json"
+url = "https://huggingface.co/tencent/WeMM-Video-2B-GGUF/resolve/0f56c419206d9ac9a360730e32986821784fe0e7/tokenizer.json"
+size = 19989343
+sha256 = "510fd6ff51823f6b1c820595b5eed750b8ff0ee85961d2f330623b3cf5ff4019"
+
+[[model]]
+id = "fish_drama3"
+family = "fish_drama3"
+variant = "q2_k"
+display = "Fish Audio Drama 3 (Q2_K)"
+description = "Expressive multilingual voice cloning with a local CUDA server."
+category = "tts"
+status = "import-only"
+source = "https://huggingface.co/fishaudio/drama-3"
+source_kind = "huggingface"
+revision = ""
+license = "Fish Audio upstream licence (review before use)"
+license_url = "https://huggingface.co/fishaudio/drama-3"
+license_acceptance = true
+gated = false
+vram_verified = false
+workspaces = ["script-dub", "voice-studio"]
+capabilities = ["tts", "voice_clone"]
+languages = ["auto"]
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+vram_mb = 14000
+download_bytes = 0
+installed_bytes = 0
+staging_bytes = 0
+runtime = { kind = "import-only", name = "fish", reason = "The exact audiocpp_server.exe and quantized GGUF distribution is not verified for automatic download." }
+config = {}
+import = { config_keys = ["paths.fish_drama3_root", "paths.fish_drama3_exe", "paths.fish_drama3_model"], recognize = ["models/drama-3-backbone-8bit-experts-Q2_K.gguf", "runtime/audiocpp_server.exe"] }
+recognize = []
+health = { kind = "files" }
+lifecycle = ["import", "verify", "test", "uninstall"]
+
+[[model]]
+id = "uvr"
+family = "uvr"
+variant = "models"
+display = "Ultimate Vocal Remover models"
+description = "Vocal and background separation models discovered from a UVR model folder."
+category = "separation"
+status = "import-only"
+source = "https://github.com/Anjok07/ultimatevocalremovergui"
+source_kind = "other"
+revision = ""
+license = "Per-model UVR licence (varies; some non-commercial)"
+license_url = "https://github.com/Anjok07/ultimatevocalremovergui"
+license_acceptance = true
+gated = false
+vram_verified = false
+workspaces = ["prepare"]
+capabilities = ["separation"]
+languages = []
+adapter = "separation_runner"
+required_device = "cuda"
+supported_devices = ["cuda", "cpu"]
+download_bytes = 0
+installed_bytes = 0
+staging_bytes = 0
+runtime = { kind = "import-only", name = "uvr", reason = "Approved UVR model download sources and per-model licences are not verified; import an existing folder." }
+config = { "paths.uvr_models" = "{models}/uvr" }
+import = { config_keys = ["paths.uvr_models"], recognize = ["*.onnx", "*.ckpt"] }
+recognize = []
+health = { kind = "files" }
+lifecycle = ["import", "verify", "test", "uninstall"]
+
+[[model]]
+id = "omnivoice"
+family = "omnivoice"
+variant = "default"
+display = "OmniVoice"
+description = "Declared TTS family with no installed adapter."
+category = "tts"
+status = "catalog-only"
+source = ""
+source_kind = "other"
+revision = ""
+license = "Unknown"
+license_url = ""
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = []
+capabilities = ["tts"]
+languages = []
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+download_bytes = 0
+installed_bytes = 0
+staging_bytes = 0
+runtime = { kind = "none", reason = "No installed adapter exists for OmniVoice." }
+config = {}
+recognize = []
+health = { kind = "files" }
+lifecycle = []
+
+[[model]]
+id = "moss_tts_v15"
+family = "moss_tts"
+variant = "v1.5"
+display = "MOSS TTS v1.5"
+description = "Declared TTS family with no installed adapter."
+category = "tts"
+status = "catalog-only"
+source = ""
+source_kind = "other"
+revision = ""
+license = "Unknown"
+license_url = ""
+license_acceptance = false
+gated = false
+vram_verified = false
+workspaces = []
+capabilities = ["tts"]
+languages = []
+adapter = "tts_engines"
+required_device = "cuda"
+supported_devices = ["cuda"]
+download_bytes = 0
+installed_bytes = 0
+staging_bytes = 0
+runtime = { kind = "none", reason = "No installed adapter exists for MOSS TTS v1.5." }
+config = {}
+recognize = []
+health = { kind = "files" }
+lifecycle = []

@@ -4,6 +4,7 @@ mod edit_foundation;
 mod mixing_plan;
 pub(crate) mod smart_fit;
 mod metadata_edits;
+mod model_manager;
 mod prepare;
 mod transcript_io;
 mod transcription;
@@ -203,6 +204,7 @@ pub(super) struct Studio {
     /// icon (not a body row) opened it. `None` means the menu is closed.
     pub(super) strip_settings_at: Option<egui::Pos2>,
     utilities: utilities::State,
+    manager: model_manager::State,
     resources: resources::State,
     home_lists: Option<Pending<(Value, Value)>>,
     home_lists_at: std::time::Instant,
@@ -283,6 +285,7 @@ impl Default for Studio {
             model_query: None,
             strip_settings_at: None,
             utilities: Default::default(),
+            manager: Default::default(),
             resources: Default::default(),
             home_lists: None,
             home_lists_at: std::time::Instant::now(),
@@ -531,13 +534,10 @@ impl Studio {
                     self.server = Some(s);
                     self.api = Some(Api::new(&url));
                     self.refresh(ctx);
-                    let setup = egui::Id::unique("dubforge-alpha-setup-seen");
-                    if service::root().join("dubforge-alpha.txt").is_file()
-                        && !ctx.data_mut(|data| data.get_persisted::<bool>(setup)).unwrap_or(false)
-                    {
-                        self.overlay = Some("Settings");
+                    if service::root().join("dubforge-alpha.txt").is_file() {
+                        self.overlay = Some("Models");
+                        self.manager.start_wizard();
                         self.utilities.refresh_setup(ctx, self.api.as_ref());
-                        ctx.data_mut(|data| data.insert_persisted(setup, true));
                     }
                 }
                 Err(e) => self.message = e,
@@ -1291,95 +1291,10 @@ fn global(app: &mut FilmcraftApp, ui: &mut Ui, title: &str) {
 }
 
 fn global_contents(app: &mut FilmcraftApp, ui: &mut Ui, title: &str) {
-    let t = app.tokens;
     match title {
         "Projects" => projects(app, ui, usize::MAX),
         "Settings" => utilities::settings(app, ui),
-        "Models" => {
-            cloud_ui::registry(app, ui);
-            if ui.add_enabled(app.studio.model_query.is_none(), egui::Button::new("Refresh models")).clicked()
-            {
-                utilities::refresh_models(&mut app.studio, ui.ctx());
-                app.studio.separation_models = Value::Null;
-            }
-            if app.studio.model_query.is_some() {
-                ui.spinner();
-            }
-            utilities::runtime_settings(app, ui);
-            let diagnostics = egui::CollapsingHeader::new("Separation model diagnostics").show(ui, |ui| {
-                prepare::request_model_catalog(&mut app.studio, ui.ctx());
-                let catalog = &app.studio.separation_models;
-                if let Some(error) = catalog["error"].as_str() {
-                    ui.label(error);
-                } else if catalog.is_null() {
-                    ui.spinner();
-                } else if rows(&catalog["skipped"]).is_empty() {
-                    ui.weak("All discovered separation models are supported.");
-                } else {
-                    for model in rows(&catalog["skipped"]) {
-                        ui.label(format!("{} — {}", val(model, "filename"), val(model, "reason")));
-                    }
-                }
-            });
-            app.auto.add_response("studio.models.separation_diagnostics", &diagnostics.header_response, "Separation model diagnostics");
-            let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.);
-            let retention = app.studio.data.models["retention_seconds"].as_u64().unwrap_or(300);
-            for m in rows(&app.studio.data.models["models"]).to_vec() {
-                let id = val(&m, "id");
-                let state = utilities::model_state(&m, retention, now);
-                if app.studio.home {
-                    ui.add_space(3.);
-                    let label = ui.label(egui::RichText::new(val(&m, "name")).font(home_semibold(14.)).color(t.text));
-                    if ui.is_rect_visible(label.rect) {
-                        app.auto.add(&format!("studio.models.entry.{id}"), label.rect, val(&m, "name"));
-                    }
-                    ui.label(egui::RichText::new(state).size(12.).color(t.text_dim));
-                } else {
-                    let row = ui.label(format!("{}    {}", val(&m, "name"), state));
-                    if ui.is_rect_visible(row.rect) {
-                        app.auto.add(&format!("studio.models.entry.{id}"), row.rect, &format!("{}: {state}", val(&m, "name")));
-                    }
-                }
-                if let Some(note) = m["availability_note"].as_str().filter(|s| !s.is_empty()) {
-                    ui.weak(note);
-                }
-                if let Some(free) = m["vram_free_mb"].as_u64() {
-                    ui.weak(format!("{free} MiB free"));
-                }
-                if m["manual_supported"] == true {
-                    // A server another process started cannot be stopped from here.
-                    let shared = matches!(m["state"].as_str(), Some("shared" | "owned by another server"));
-                    let action = if shared {
-                        Some(("Unload", "unload"))
-                    } else if m["resident"] == true && m["active_jobs"].as_u64().unwrap_or(0) == 0 {
-                        Some(("Unload", "unload"))
-                    } else if m["resident"] != true && m["available"] == true {
-                        Some(("Load", "load"))
-                    } else {
-                        None
-                    };
-                    if let Some((label, action)) = action {
-                        let enabled = !shared && app.studio.model_query.is_none() && app.studio.api.is_some();
-                        let button = ui.add_enabled(enabled, egui::Button::new(label).small());
-                        app.auto.add_response(&format!("studio.models.action.{id}.{action}"), &button, label);
-                        let button = if shared {
-                            button.on_hover_text("Started by another server. Unload it there, or wait for its retention.")
-                        } else {
-                            button
-                        };
-                        if let (true, Some(api)) = (button.clicked(), app.studio.api.clone()) {
-                            let url = format!("/api/models/runtime/{id}/{action}");
-                            app.studio.model_query = Some(Pending::spawn(ui.ctx(), move || {
-                                api.send("POST", &url, json!({}))?;
-                                api.get("/api/models/runtime")
-                            }));
-                        }
-                    }
-                }
-                ui.separator();
-            }
-            utilities::model_catalog(app, ui);
-        }
+        "Models" => model_manager::draw(app, ui),
         "Voice Library" => voices::draw(app, ui),
         "Jobs" => utilities::jobs(app, ui),
         _ => {}

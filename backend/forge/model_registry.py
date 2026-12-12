@@ -22,7 +22,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from . import capabilities, hardware
+from . import capabilities, hardware, install_state
 from .paths import package_root
 
 # Adapters this build can actually execute. A descriptor naming anything else is
@@ -51,6 +51,115 @@ CAPABILITY_LABELS = {
 
 _SEPARATION_TTL_S = 60.0
 _separation_cache: dict = {"at": 0.0, "value": None, "error": None}
+
+MANIFEST_PATH = Path(__file__).resolve().parents[1] / "configs" / "models.registry.toml"
+_MANIFEST_CACHE: dict = {"key": None, "document": None}
+
+INSTALLED_STATES = {"ready", "installed-untested", "detected", "needs-repair", "runtime-required"}
+
+
+def manifest_document() -> dict:
+    """The declarative install manifest, reloaded when the file changes."""
+    try:
+        stat = MANIFEST_PATH.stat()
+        key = (stat.st_mtime_ns, stat.st_size)
+    except OSError:
+        return {"schema": 1, "model": [], "error": f"Manifest missing at {MANIFEST_PATH}"}
+    if _MANIFEST_CACHE["key"] != key:
+        try:
+            with MANIFEST_PATH.open("rb") as handle:
+                document = tomllib.load(handle)
+            if not isinstance(document.get("model"), list):
+                raise ValueError("expected a top-level 'model' array")
+        except (OSError, tomllib.TOMLDecodeError, ValueError) as exc:
+            document = {"schema": 1, "model": [], "error": f"Manifest unreadable: {exc}"}
+        _MANIFEST_CACHE.update(key=key, document=document)
+    return _MANIFEST_CACHE["document"]
+
+
+def manifest_models() -> list[dict]:
+    return [entry for entry in manifest_document().get("model") or []
+            if isinstance(entry, dict) and entry.get("id")]
+
+
+def manifest_entry(model_id: str) -> dict | None:
+    return next((entry for entry in manifest_models() if entry.get("id") == model_id), None)
+
+
+def _install_state(entry: dict) -> dict:
+    try:
+        return install_state.state(entry)
+    except Exception as exc:  # a broken ledger must not break the catalog
+        return {"status": "unknown", "owned": False, "ledger": None, "reason": str(exc)}
+
+
+_MANIFEST_PUBLIC = (
+    "id", "family", "variant", "status", "source", "source_kind", "revision",
+    "license", "license_url", "license_acceptance", "gated", "workspaces",
+    "required_device", "supported_devices", "vram_mb", "download_bytes",
+    "installed_bytes", "staging_bytes", "runtime", "config", "import", "recognize",
+    "health", "lifecycle", "note",
+)
+
+
+def manifest_public(entry: dict) -> dict:
+    return {key: entry[key] for key in _MANIFEST_PUBLIC
+            if key in entry and entry[key] not in (None, [], {})}
+
+
+def _apply_manifest(row: dict) -> dict:
+    entry = manifest_entry(str(row.get("id") or ""))
+    if not entry:
+        return row
+    state = _install_state(entry)
+    status = str(entry.get("status") or "catalog-only")
+    row["manifest"] = manifest_public(entry)
+    row["install"] = {**(row.get("install") or {}),
+                      "mode": "automatic" if status == "installable"
+                      else "import" if status == "import-only" else "none",
+                      "status": state.get("status"),
+                      "owned": bool(state.get("owned")),
+                      "reason": state.get("reason"),
+                      "download_bytes": entry.get("download_bytes"),
+                      "installed_bytes": entry.get("installed_bytes"),
+                      "staging_bytes": entry.get("staging_bytes"),
+                      "license": entry.get("license"),
+                      "license_acceptance": bool(entry.get("license_acceptance")),
+                      "gated": bool(entry.get("gated"))}
+    installation = row.setdefault("installation", {})
+    if status == "import-only":
+        installation.setdefault("managed", "external")
+    elif state.get("status") in INSTALLED_STATES:
+        installation["installed"] = state["status"] != "needs-repair"
+    if entry.get("download_bytes"):
+        installation["size_mb"] = round(int(entry["download_bytes"]) / 1048576, 1)
+    if entry.get("license") and installation.get("license") in (
+            None, "", "See upstream model licence", "See the UVR model's own licence"):
+        installation["license"] = entry["license"]
+    needs = row.setdefault("hardware", {})
+    if needs.get("vram_required_mb") is None and entry.get("vram_mb"):
+        needs["vram_required_mb"] = int(entry["vram_mb"])
+    row.setdefault("state", {})["install_status"] = state.get("status")
+    return row
+
+
+def _manifest_only_row(entry: dict) -> dict:
+    row = {
+        "id": entry["id"], "display": entry.get("display") or entry["id"],
+        "category": entry.get("category") or "unknown",
+        "capabilities": list(entry.get("capabilities") or []),
+        "languages": list(entry.get("languages") or []),
+        "runtime": {"adapter": entry.get("adapter"), "device": entry.get("required_device") or "cuda"},
+        "installation": {"installed": False, "managed": "external",
+                         "source": entry.get("source") or "Declarative install manifest"},
+        "hardware": {"device_types": list(entry.get("supported_devices") or ["cuda"]),
+                     "vram_required_verified": False},
+        "parameters": {},
+        "state": {"available": False, "selectable": False, "resident": None,
+                  "status": entry.get("status"), "reason": None, "next_action": None},
+        "install": {},
+    }
+    return _apply_manifest(row)
 
 
 def _separation_models() -> tuple[list[dict], str | None]:
@@ -222,13 +331,13 @@ def _vision_runtime() -> dict:
 
 
 def _vision_descriptor() -> dict:
-    from .tools import ai_visual
+    from .tools import ai_visual, vision_models
 
     configured = ai_visual.server()
     runtime = _vision_runtime()
     reachable = bool(runtime.get("ready"))
     return {
-        "id": ai_visual.MODEL, "display": "LFM3-Omni (video understanding)",
+        "id": vision_models.LFM3, "display": "LFM3-Omni (video understanding)",
         "category": "vision", "capabilities": ["video_understanding"], "languages": [],
         "runtime": {"adapter": "vision_http", "device": "cuda", "server": configured},
         "installation": {"installed": True, "managed": "external",
@@ -254,7 +363,7 @@ def _wemm_descriptor() -> dict:
     runtime = vision_models.status()
     available = runtime["installed"] or runtime["ready"]
     return {
-        "id": vision_models.WEMM_MODEL, "display": vision_models.WEMM_MODEL, "category": "vision",
+        "id": vision_models.WEMM, "display": vision_models.WEMM_MODEL, "category": "vision",
         "capabilities": ["video_understanding"], "languages": ["en", "zh"],
         "runtime": {"adapter": "vision_native", "device": "cuda"},
         "installation": {"installed": runtime["installed"], "managed": "external",
@@ -272,15 +381,25 @@ def _wemm_descriptor() -> dict:
 def recognized_storage():
     """Recognize supported bundles in the selected folder without moving files."""
     from .paths import model_storage
-    from .tools import vision_models
     directory = model_storage()
-    names = []
-    we_mm = directory / "WeMM-Video-2B-GGUF"
-    if all((we_mm / file).is_file() for file in ("language.gguf", "mmproj.gguf", "audio.gguf")):
-        names.append(vision_models.WEMM_MODEL)
-    libra = directory / "Libra-TTS"
-    if (libra / "config.json").is_file():
-        names.append("Libra TTS")
+    names: list[str] = []
+    for entry in manifest_models():
+        patterns = [item for item in entry.get("recognize") or [] if isinstance(item, str)]
+        if not patterns:
+            continue
+        present = all((directory / item).exists() for item in patterns if not any(ch in item for ch in "*?"))
+        globbed = [item for item in patterns if any(ch in item for ch in "*?")]
+        present = present and all(next(iter(directory.glob(item)), None) for item in globbed)
+        if present:
+            names.append(str(entry.get("display") or entry["id"]))
+    if not names:
+        from .tools import vision_models
+        we_mm = directory / "WeMM-Video-2B-GGUF"
+        if all((we_mm / file).is_file() for file in ("language.gguf", "mmproj.gguf", "audio.gguf")):
+            names.append(vision_models.WEMM_MODEL)
+        libra = directory / "Libra-TTS"
+        if (libra / "config.json").is_file():
+            names.append("Libra TTS")
     return names
 
 
@@ -342,7 +461,11 @@ def _custom_descriptors() -> list[dict]:
 
 
 def descriptors(*, category: str | None = None, capability: str | None = None) -> list[dict]:
-    rows = _tts_descriptors() + _asr_descriptors() + _separation_descriptors() + [_vision_descriptor(), _wemm_descriptor()]
+    rows = [_apply_manifest(row) for row in
+            _tts_descriptors() + _asr_descriptors() + _separation_descriptors()
+            + [_vision_descriptor(), _wemm_descriptor()]]
+    known = {row.get("id") for row in rows}
+    rows += [_manifest_only_row(entry) for entry in manifest_models() if entry["id"] not in known]
     rows += _custom_descriptors()
     if category:
         rows = [row for row in rows if row.get("category") == category]
@@ -512,10 +635,16 @@ def validate_parameters(model_id: str, values: dict) -> dict:
 
 def summary() -> dict:
     rows = descriptors()
+    statuses = [str((row.get("install") or {}).get("status") or "unknown") for row in rows]
     return {
         "models": rows,
         "count": len(rows),
         "categories": {category: [row["id"] for row in rows if row.get("category") == category]
                        for category in CATEGORIES},
         "capabilities": capabilities.manifest()["implemented"],
+        "manifest": {"schema": manifest_document().get("schema"),
+                     "path": str(MANIFEST_PATH),
+                     "error": manifest_document().get("error"),
+                     "count": len(manifest_models())},
+        "install_counts": {state: statuses.count(state) for state in sorted(set(statuses))},
     }

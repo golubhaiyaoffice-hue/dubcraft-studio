@@ -17,6 +17,27 @@
   "/api/models": [
     "GET"
   ],
+  "/api/models/install/jobs": [
+    "GET"
+  ],
+  "/api/models/install/jobs/{job_id}": [
+    "GET"
+  ],
+  "/api/models/install/jobs/{job_id}/cancel": [
+    "POST"
+  ],
+  "/api/models/install/jobs/{job_id}/pause": [
+    "POST"
+  ],
+  "/api/models/install/jobs/{job_id}/resume": [
+    "POST"
+  ],
+  "/api/models/install/jobs/{job_id}/retry": [
+    "POST"
+  ],
+  "/api/models/install/status": [
+    "GET"
+  ],
   "/api/models/recommend": [
     "POST"
   ],
@@ -34,6 +55,19 @@
   ],
   "/api/models/{model_id}": [
     "GET"
+  ],
+  "/api/models/{model_id}/import": [
+    "POST"
+  ],
+  "/api/models/{model_id}/install": [
+    "DELETE",
+    "POST"
+  ],
+  "/api/models/{model_id}/test": [
+    "POST"
+  ],
+  "/api/models/{model_id}/verify": [
+    "POST"
   ],
   "/api/projects": [
     "GET",
@@ -283,6 +317,9 @@
   "/api/system/setup": [
     "GET"
   ],
+  "/api/system/setup/complete": [
+    "POST"
+  ],
   "/api/system/setup/preview": [
     "POST"
   ],
@@ -341,5 +378,42 @@
   ],
   "/api/voice-library/{profile_id}/usage": [
     "GET"
+  ],
+  "/api/voice-studio/cancel": [
+    "POST"
+  ],
+  "/api/voice-studio/engines": [
+    "GET"
+  ],
+  "/api/voice-studio/generate": [
+    "POST"
+  ],
+  "/api/voice-studio/jobs": [
+    "GET"
+  ],
+  "/api/voice-studio/library": [
+    "POST"
+  ],
+  "/api/voice-studio/models/{action}": [
+    "POST"
+  ],
+  "/api/voice-studio/reference": [
+    "POST"
+  ],
+  "/api/voice-studio/settings": [
+    "GET",
+    "PUT"
+  ],
+  "/api/voice-studio/state": [
+    "GET"
+  ],
+  "/api/voice-studio/takes/{take_id}/audio": [
+    "GET"
+  ],
+  "/api/voice-studio/takes/{take_id}/export": [
+    "POST"
+  ],
+  "/api/voice-studio/transcribe": [
+    "POST"
   ]
 }

@@ -177,6 +177,9 @@ impl Api {
         true
     }
     pub fn send(&self, method: &str, route: &str, body: Value) -> Result<Value, String> {
+        if method == "DELETE" {
+            return self.delete(route);
+        }
         let url = self.url(route);
         let request = if method == "PUT" { self.agent.put(url) } else { self.agent.post(url) };
         let request = match &self.token {
