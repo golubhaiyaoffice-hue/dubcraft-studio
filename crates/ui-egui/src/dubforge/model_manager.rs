@@ -547,7 +547,7 @@ fn wizard(app: &mut FilmcraftApp, ui: &mut Ui) {
                 0 => {
                     ui.heading("Welcome to DubCraft Studio");
                     ui.label("This wizard checks the machine, chooses where models live and opens the Model Manager. Nothing is downloaded until you choose a model.");
-                    ui.weak("You do not need Git, Cargo, Visual Studio Build Tools or a system Python.");
+                    ui.weak("This experimental build still requires Python 3.11+ and FFmpeg on the PC. See INSTALL.md; it is not a clean-PC installer yet.");
                 }
                 1 => {
                     ui.heading("System check");
