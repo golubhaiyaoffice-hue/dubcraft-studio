@@ -70,7 +70,7 @@ Totals: **~4,324 new implementation lines** + 1,392 audit lines; **389 added / 1
 - `DUBFORGE_UPDATE_OPENAPI=1 pytest …openapi_route_snapshot`: snapshot regenerated and passed.
 - `cargo check -p filmcraft-ui-egui`: passed.
 - `cargo build -p filmcraft`: passed.
-- Native app launched with `--empty --no-recover --control 9876 --data-dir D:/dubcraft-work/appdata`; control channel responded; Model Manager opened; screenshot captured at `D:/dubcraft-work/model-manager.png` (Available tab, Libra/VoxCPM2/Kitten cards, licence checkbox, Install/Import buttons). App and backend were then quit; no processes remain.
+- Native app launched with `--empty --no-recover --control 9876 --data-dir <local-scratch>/appdata`; control channel responded; Model Manager opened; screenshot captured at `<local-scratch>/model-manager.png` (Available tab, Libra/VoxCPM2/Kitten cards, licence checkbox, Install/Import buttons). App and backend were then quit; no processes remain.
 
 ## 5. What is implemented but not verified
 
@@ -167,7 +167,7 @@ Launch for UI verification (control token must be 64 hex characters):
 
 ```powershell
 $env:FILMCRAFT_CONTROL_TOKEN = -join ((1..64) | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) })
-.\target\debug\filmcraft.exe --empty --no-recover --control 9876 --data-dir D:\dubcraft-work\appdata
+.\target\debug\filmcraft.exe --empty --no-recover --control 9876 --data-dir <local-scratch>\appdata
 ```
 
 ## 10. Recommended resume order
@@ -209,7 +209,7 @@ $env:FILMCRAFT_CONTROL_TOKEN = -join ((1..64) | ForEach-Object { '{0:x}' -f (Get
 
 ## 14. Task 02 real import and inference verification (2026-12-12)
 
-- Imported the owner's existing KittenTTS2 bundle from `D:\AI_Models\TTS\KittenTTS2`
+- Imported the owner's existing KittenTTS2 bundle from `<machine-local-model-root>\KittenTTS2`
   (127 files, 1,029,549,251 bytes). No download and no modification of external files.
 - Fixed three blockers found by the real workflow:
   1. 46 Kitten voice entries had a placeholder size (3596) instead of the verified size
@@ -227,8 +227,42 @@ $env:FILMCRAFT_CONTROL_TOKEN = -join ((1..64) | ForEach-Object { '{0:x}' -f (Get
   pressing Refresh restored KittenTTS 2 in the same app session. No restart needed.
 - Real inference: Hindi text, 3.52 s, 48 kHz mono WAV, 337,998 bytes, engine `kitten_tts2`,
   job payload `device: cuda`. UI showed GPU 36% and 8.5/16 GiB VRAM during generation.
-  Sample copied to `D:\dubcraft-work\kitten-hi-test.wav`.
+  Sample copied to `<local-scratch>\kitten-hi-test.wav`.
 - The OS folder-picker dialog could not be driven by the control channel; folder selection
   was submitted through the same backend import route after the native licence step. The
   rest of the workflow (status, test, Voice Studio, inference) was verified in the UI.
 - Focused tests: 15 passed. Machine: RTX 5080 16 GB.
+
+
+## 15. Next coding agent — remaining tasks
+
+Implementation:
+1. Replace or supplement the OS folder picker with an in-app import path field so the import
+   workflow can be driven and tested without native-dialog automation.
+2. Add a real inference probe to the model-health path and record its result; only then allow the
+   Model Manager to display `Ready`. The Voice Studio take is evidence, not a health-ledger pass.
+3. Exercise one real app-managed download end-to-end (prefer Libra, ~953 MiB) including pause,
+   resume, cancel, hash failure and repair. Do not damage an existing healthy install.
+4. Exercise per-provider `venv` creation and pip provisioning on a clean environment; then package
+   CPython 3.11 + FFmpeg/FFprobe and generate release files from committed scripts.
+5. Complete workspace integration: model-change events, deep links into Model Manager, refresh
+   without restart across Prepare/Casting/AI Visual/Script & Dub.
+6. Resolve remaining audit issues: `paths.uvr_models` ignored by separation (M-07), slow synchronous
+   `GET /api/models` (M-16), Python-version contract (M-18), compile-time backend path (M-19),
+   legacy data-folder fallback (M-20), docs contradiction (M-21), CLI `models` commands (M-22).
+7. Security/legal completion: SBOM and licence inventory, signing policy, DPAPI credential handling,
+   redirect/host allowlist review, and a documented supply-chain threat model.
+
+Verification:
+1. Independent clean Windows machine: bundle only, no Git/Cargo/VS/Python; Download → Launch →
+   Automatic Setup → Select Models → Install → Test → Use.
+2. Real GPU/device verification per model with no silent CPU fallback; capture process-level
+   `nvidia-smi` attribution.
+3. File integrity on multi-GB installs and interrupted finalisation recovery.
+4. Confirm the pre-existing narration contract failure (400 vs 409) separately; do not weaken tests.
+
+Publication:
+1. Commit in reviewable checkpoints; never force-push; keep `studio` baseline intact until the owner
+   approves a fast-forward merge.
+2. Prepare `v0.1.0-alpha.2` only after packaging and clean-PC gates pass; verify the tag is unused,
+   publish checksums/INSTALL/RELEASE-NOTES/MODEL-COMPATIBILITY, and never include model weights.
