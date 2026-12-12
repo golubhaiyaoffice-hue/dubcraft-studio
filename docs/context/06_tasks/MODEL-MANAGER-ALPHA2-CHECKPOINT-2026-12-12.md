@@ -5,11 +5,12 @@ Status: **STOPPED BY OWNER — implementation and verification incomplete**
 Stabilized: 2026-12-12 by Task 01 (regression fix, audit, tests, local checkpoint commit)
 Checkout: `D:\dubcraft-canonical`
 Branch: `impl/model-manager-alpha2`
-HEAD: `608273c40f7621682d7562c24f114e61480c3251` (root baseline commit, no new commits)
+HEAD at the stop: `608273c40f7621682d7562c24f114e61480c3251` (root baseline)
+Task 01 checkpoint commit: `12a9afc14fb1440876197b0c2dde6fc0abb7d4e5` (local only, not pushed)
 
-> This file is a handoff, not proof of completion. Nothing has been committed, pushed,
-> packaged or released. No model was installed end-to-end through the application.
-> Preserve the working tree exactly as it is.
+> This file is a handoff, not proof of completion. At the time of the stop nothing had
+> been committed, pushed, packaged or released, and no model was installed end-to-end
+> through the application. Task 01 later created a local checkpoint commit; see below.
 
 ## 1. Why two checkouts exist
 
@@ -193,3 +194,15 @@ $env:FILMCRAFT_CONTROL_TOKEN = -join ((1..64) | ForEach-Object { '{0:x}' -f (Get
 - Never mark a model Ready without a recorded real inference test.
 - Do not download all models; the user chooses each model and storage folder.
 - Never install packages into the system Python or disable Windows security.
+
+
+## 13. Task 01 stabilization (2026-12-12)
+
+- Fixed the `maya2_model_id` regression by removing it from `_PATH_KEYS`; a regression test
+  covers both a Hugging Face repo id and an absolute path.
+- Reconciled the manifest inventory: **9 installable, 2 import-only, 2 catalog-only (13 total)**.
+  The earlier "8 installable" count in section 7 was wrong and has been corrected.
+- Focused tests: **16 passed** (14 install tests + route-inventory + OpenAPI snapshot).
+- `cargo build -p filmcraft`: succeeded.
+- Local commit: `12a9afc` (19 files, +6310/−118). Not pushed.
+- This docs-only follow-up records the checkpoint commit hash.
